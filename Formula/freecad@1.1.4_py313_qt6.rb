@@ -374,7 +374,7 @@ class FreecadAT114Py313Qt6 < Formula
       -DFREECAD_QT_VERSION=6
       -DFREECAD_USE_PYBIND11:BOOL=ON
       -DFREECAD_USE_EXTERNAL_KDL:BOOL=ON
-      -DBUILD_FEM_NETGEN:BOOL=ON
+      -DBUILD_FEM_NETGEN:BOOL=OFF
       -DFREECAD_LIBPACK_USE:BOOL=OFF
       -DBUILD_WITH_CONDA:BOOL=OFF
 
@@ -385,7 +385,6 @@ class FreecadAT114Py313Qt6 < Formula
       -DCMAKE_FIND_USE_CMAKE_SYSTEM_PATH=FALSE
 
       -DCMAKE_IGNORE_PATH=#{hbp}/Cellar/qt@5;#{hbp}/opt/qt@5;/lib64;/usr/lib64;
-
       -L
     ]
 
