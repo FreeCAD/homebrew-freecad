@@ -26,10 +26,11 @@ class Pyside6Py313 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    sha256 cellar: :any, arm64_tahoe:   "53e3d151f48009c0a4d911bb44ae5383ca392dc57d873aadfa86557345d6c151"
-    sha256 cellar: :any, arm64_sequoia: "9f3a75377539997558e17c37660d98915abef47a0bb42a9c4fdecf9f8121b97b"
-    sha256 cellar: :any, arm64_linux:   "2f75b9cedf4a27fbbad8f6773805ae753878660567c72ad490cae6a75565bd70"
-    sha256 cellar: :any, x86_64_linux:  "b52aeec7fc9cd62ea9e82d613364a91c00537f402358f107a30747a992fde52d"
+    manifest_sha256 "dbfc317fe5246661adddc21e56ff8b874607da2d7960d60d083721834f890599"
+    sha256 cellar: :any, arm64_tahoe:   "b3a33789be378be4c049b35aa7c9cb147a17b6f6598cf9d5927edc81680f7605"
+    sha256 cellar: :any, arm64_sequoia: "78d389ca2b14a718d412b115cc9850932ad640ad0a216f47ab245834f2c50d04"
+    sha256 cellar: :any, arm64_linux:   "a23c80acc2b14eda6b7b7ff860a2d013daff7332102b5ef2466961503f22f93e"
+    sha256 cellar: :any, x86_64_linux:  "99b27eca600cb47e29e9eb22045250de1b0cc58dc7ff8acf5837d7838443a040"
   end
 
   keg_only :versioned_formula
