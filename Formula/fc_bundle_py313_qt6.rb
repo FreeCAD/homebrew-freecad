@@ -14,10 +14,11 @@ class FcBundlePy313Qt6 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    sha256 cellar: :any, arm64_tahoe:   "a1665033ce88f53509624792f3cdc8ecd2b75278712170f923e6775e506558a6"
-    sha256 cellar: :any, arm64_sequoia: "c73ffc59761096bd6622c4421779ed3de8ae6f5f3e6d8e7eaf2bf053d9966186"
-    sha256               arm64_linux:   "d841402d2fa0d644d65ede4d401d237eb93b10a56076fa85f0ee9331e0a94316"
-    sha256               x86_64_linux:  "5daa7cc4b86760b996387d96525374cf3ff24a4686d8686a62891a79a63e16a4"
+    manifest_sha256 "cfd51980acf7b1b005d10c8d07343a1dcd7136499b76a5c571acd36aa466b4bf"
+    sha256 cellar: :any, arm64_tahoe:   "a9b622bbf9eb7ded03cb9132b1b2939bfd0590da40f87e914dee4d1c183ac831"
+    sha256 cellar: :any, arm64_sequoia: "d51f13c8c58e9e693e74fa0a55eebc2a47de4eb5b46cee521ec9af9aa7561ffc"
+    sha256               arm64_linux:   "12eabb431a583fa2a35dea6b2d1b3ea7b13100b9eff1ec3151df2770ccc7fc0e"
+    sha256               x86_64_linux:  "91c2e0cb63bcf2a4bbe9bfc61d0763d40ceb17f75d55d38b5022de83219e426f"
   end
 
   depends_on "patchelf" => :build
