@@ -125,6 +125,10 @@ class Pyside6Py313 < Formula
 
     # Install python scripts into pkgshare rather than bin
     inreplace "sources/pyside-tools/CMakeLists.txt", "DESTINATION bin", "DESTINATION #{pkgshare}"
+    inreplace "sources/pyside-tools/CMakeLists.txt",
+              '"bin/deploy_lib/android"', "\"#{pkgshare}/deploy_lib/android\""
+    inreplace "sources/pyside-tools/cmake/PySideToolsHelpers.cmake",
+              "DESTINATION bin", "DESTINATION #{pkgshare}"
 
     # Avoid shim reference
     inreplace "sources/shiboken6_generator/ApiExtractor/CMakeLists.txt", "${CMAKE_CXX_COMPILER}", ENV.cxx
