@@ -5,7 +5,7 @@ class Coin3dAT408Py313Qt6 < Formula
   desc "Open Inventor 2.1 API implementation (Coin) with Python bindings (Pivy)"
   homepage "https://coin3d.github.io/"
   license all_of: ["BSD-3-Clause", "ISC"]
-  revision 3
+  revision 4
 
   stable do
     url "https://github.com/coin3d/coin/releases/download/v4.0.8/coin-4.0.8-src.tar.gz"
@@ -119,6 +119,22 @@ class Coin3dAT408Py313Qt6 < Formula
 
     # NOTE: ipatch, it seems SOQT is optional dep for pivy thus build soqt first
     resource("pivy").stage do
+      # NOTE: swig v4.5.x no longer defines the py2 PyInt_* compat shims,
+      # (PyInt_*, PyString_*), and pivy's hand-written typemaps still
+      # use them. Apply the same mappings the old swig shim did.
+      py2_compat = {
+        "PyInt_"              => "PyLong_",
+        "PyString_Check"      => "PyBytes_Check",
+        "PyString_AsString"   => "PyBytes_AsString",
+        "PyString_Size"       => "PyBytes_Size",
+        "PyString_FromString" => "PyUnicode_FromString",
+      }
+      sources = Dir["**/*.{i,h,c,cpp}"]
+      py2_compat.each do |before, after|
+        files = sources.select { |f| File.read(f).include?(before) }
+        inreplace files, before, after unless files.empty?
+      end
+
       ENV.append_path "CMAKE_PREFIX_PATH", prefix.to_s
       ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix("python-setuptools")
 
@@ -166,7 +182,7 @@ class Coin3dAT408Py313Qt6 < Formula
 
   test do
     # NOTE: required because formula is keg_only
-    coin3d_py313_include = formula_opt_include("coin3d@4.0.7_py313_qt6")
+    coin3d_py313_include = include
 
     (testpath/"test.cpp").write <<~CPP
       #include <Inventor/SoDB.h>
@@ -186,7 +202,7 @@ class Coin3dAT408Py313Qt6 < Formula
     system ENV.cc, "test.cpp", "-L#{lib}", "-lCoin", *opengl_flags, "-o", "test", "-I#{coin3d_py313_include}"
     system "./test"
 
-    ENV.append_path "PYTHONPATH", formula_opt_prefix("coin3d@4.0.7_py313_qt6")/Language::Python.site_packages(python3)
+    ENV.append_path "PYTHONPATH", prefix/Language::Python.site_packages(python3)
     ENV.append_path "PYTHONPATH", formula_opt_prefix("pyside6_py313")/Language::Python.site_packages(python3)
     # Set QT_QPA_PLATFORM to minimal to avoid error:
     # "This application failed to start because no Qt platform plugin could be initialized."
