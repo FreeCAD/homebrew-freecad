@@ -6,11 +6,11 @@ class FcBundlePy313Qt6 < Formula
   homepage "https://freecad.org/"
   # Dummy URL since no source is being downloaded
   url "file:///dev/null"
-  # this version works with the freecad v1.0.2 release
+  # this version works with the freecad v1.0.2 - v1.1.4 releases
   version "1.1.1"
   # sha of file:///dev/null
   sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  revision 10
+  revision 11
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
@@ -248,7 +248,7 @@ class FcBundlePy313Qt6 < Formula
       #{pyside6_pth_contents}
       #{vtk_952_py313_pth_contents}
       #{netgen_pth_contents}
-      #{venv_dir}/lib/python#{pyver}/site-packages
+      #{opt_libexec}/vendor/lib/python#{pyver}/site-packages
     RUBY
     (prefix/site_packages/"freecad-py-modules.pth").write pth_contents
   end
@@ -256,7 +256,7 @@ class FcBundlePy313Qt6 < Formula
   def caveats
     <<-EOS
     this formula is required to get necessary python runtime deps
-    working with freecad ie. freecad@1.1.3_py313_qt6
+    working with freecad ie. freecad@1.1.4_py313_qt6
     EOS
   end
 
