@@ -6,11 +6,11 @@ class FcBundlePy313Qt6 < Formula
   homepage "https://freecad.org/"
   # Dummy URL since no source is being downloaded
   url "file:///dev/null"
-  # this version works with the freecad v1.0.2 release
+  # this version works with the freecad v1.0.2 - v1.1.4 releases
   version "1.1.1"
   # sha of file:///dev/null
   sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  revision 10
+  revision 11
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
@@ -61,8 +61,8 @@ class FcBundlePy313Qt6 < Formula
   end
 
   resource "av" do
-    url "https://github.com/PyAV-Org/PyAV/releases/download/v18.1.0/av-18.1.0.tar.gz"
-    sha256 "47bfc286e1bc9de7ab4681fc2b575cd2460a66919d31ffe1bd5aa54fae531a28"
+    url "https://github.com/PyAV-Org/PyAV/releases/download/v19.0.2/av-19.0.2.tar.gz"
+    sha256 "bebbc52598886480f4d861c575dc2b020785d6c04e1308680ddcc545e1b94c66"
   end
 
   # NOTE: addon-manager now requires this python module / package
@@ -248,7 +248,7 @@ class FcBundlePy313Qt6 < Formula
       #{pyside6_pth_contents}
       #{vtk_952_py313_pth_contents}
       #{netgen_pth_contents}
-      #{venv_dir}/lib/python#{pyver}/site-packages
+      #{opt_libexec}/vendor/lib/python#{pyver}/site-packages
     RUBY
     (prefix/site_packages/"freecad-py-modules.pth").write pth_contents
   end
@@ -256,7 +256,7 @@ class FcBundlePy313Qt6 < Formula
   def caveats
     <<-EOS
     this formula is required to get necessary python runtime deps
-    working with freecad ie. freecad@1.1.3_py313_qt6
+    working with freecad ie. freecad@1.1.4_py313_qt6
     EOS
   end
 
@@ -268,6 +268,6 @@ class FcBundlePy313Qt6 < Formula
     else
       onoe "Test: Error - freecad-py-modules.pth file not found"
     end
-    system "python3.13", "-c", "import shiboken6, PySide6, pivy, vtk, netgen"
+    system "python3.13", "-c", "import av, netgen, pivy, PySide6, shiboken6, vtk"
   end
 end
