@@ -61,8 +61,8 @@ class FcBundlePy313Qt6 < Formula
   end
 
   resource "av" do
-    url "https://github.com/PyAV-Org/PyAV/releases/download/v18.1.1/av-18.1.1.tar.gz"
-    sha256 "2e364c39521e10a1599c3cffad3f1039999fe727f56bd8545746beb311a060a2"
+    url "https://github.com/PyAV-Org/PyAV/releases/download/v19.0.2/av-19.0.2.tar.gz"
+    sha256 "bebbc52598886480f4d861c575dc2b020785d6c04e1308680ddcc545e1b94c66"
   end
 
   # NOTE: addon-manager now requires this python module / package
