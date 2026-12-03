@@ -61,8 +61,8 @@ class FcBundlePy313Qt6 < Formula
   end
 
   resource "av" do
-    url "https://github.com/PyAV-Org/PyAV/releases/download/v18.1.0/av-18.1.0.tar.gz"
-    sha256 "47bfc286e1bc9de7ab4681fc2b575cd2460a66919d31ffe1bd5aa54fae531a28"
+    url "https://github.com/PyAV-Org/PyAV/releases/download/v18.1.1/av-18.1.1.tar.gz"
+    sha256 "2e364c39521e10a1599c3cffad3f1039999fe727f56bd8545746beb311a060a2"
   end
 
   # NOTE: addon-manager now requires this python module / package
@@ -268,6 +268,6 @@ class FcBundlePy313Qt6 < Formula
     else
       onoe "Test: Error - freecad-py-modules.pth file not found"
     end
-    system "python3.13", "-c", "import shiboken6, PySide6, pivy, vtk, netgen"
+    system "python3.13", "-c", "import av, netgen, pivy, PySide6, shiboken6, vtk"
   end
 end
