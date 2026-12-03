@@ -34,11 +34,11 @@ class Coin3dAT408Py313Qt6 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    sha256 cellar: :any, arm64_tahoe:   "dea228a6cda67a3f1b3fd8d946e87820137f7ae545c18103d40adf0086977a58"
-    sha256 cellar: :any, arm64_sequoia: "b2d6e00da449bec16c5432e6b10988a24d89449cc177248978099fcbc27178f5"
-    sha256 cellar: :any, arm64_sonoma:  "4081f13f8efa8203cdf42119477ab63ecff92fd394a94c20d01ebdee58b7a9c9"
-    sha256 cellar: :any, arm64_linux:   "fd18231eb213ac3af2ca270bbef938722e6f3c920ce6707a3114d47c90313456"
-    sha256 cellar: :any, x86_64_linux:  "89dc8f00e3828e0813bbe2fa0f16c53e9f50a14139d8cfcddee23729c12cbac6"
+    manifest_sha256 "f06cacd0bb75ad5db4abce42b2e5e6a38cc726824b19c94efae7bc7673297dd8"
+    sha256 cellar: :any, arm64_tahoe:   "30f9db3100b0c19e2f0488a3498da39cd0764ad3075d1f4a1548135aa7b1503e"
+    sha256 cellar: :any, arm64_sequoia: "0ab73171d1a64449fdf5258c8d98981e5f786cff2909bbcbbf3589920d954b4f"
+    sha256 cellar: :any, arm64_linux:   "d001a6e0bf16089d3926e1f7ca85b2a55186e95ef2e53f3ab6b8d01e51307fac"
+    sha256 cellar: :any, x86_64_linux:  "e70d5803c37b40c976f174b655291d7fc43243a83f815ef88ccf0510c22d3986"
   end
 
   head do
