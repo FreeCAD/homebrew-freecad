@@ -138,7 +138,7 @@ class Pyside6Py313 < Formula
 
     # Remove Assistant/Designer/Linguist - not provided by the qt formula
     inreplace "sources/pyside-tools/CMakeLists.txt" do |s|
-      s.gsub!(/^\s*if \(APPLE\).*?endif\(\)\n/m, "")
+      s.gsub!(/^\s*if ?\(APPLE\).*?endif\(\)\n/m, "")
     end
 
     puts "-------------------------------------------------"
