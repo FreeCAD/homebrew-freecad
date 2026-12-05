@@ -5,7 +5,7 @@ class FreecadAT114Py313Qt6 < Formula
   desc "Parametric 3D modeler"
   homepage "https://freecad.org/"
   license "GPL-2.0-only"
-  revision 1
+  revision 2
 
   stable do
     url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
@@ -374,7 +374,7 @@ class FreecadAT114Py313Qt6 < Formula
       -DFREECAD_QT_VERSION=6
       -DFREECAD_USE_PYBIND11:BOOL=ON
       -DFREECAD_USE_EXTERNAL_KDL:BOOL=ON
-      -DBUILD_FEM_NETGEN:BOOL=OFF
+      -DBUILD_FEM_NETGEN:BOOL=ON
       -DFREECAD_LIBPACK_USE:BOOL=OFF
       -DBUILD_WITH_CONDA:BOOL=OFF
 
