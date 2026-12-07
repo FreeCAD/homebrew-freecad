@@ -52,11 +52,11 @@ class FreecadAT114Py313Qt6 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    manifest_sha256 "b289adbd752722fd1b1d5c4c3a5031fcc043795f10758cbb6d9d1c02b5e7ca76"
-    sha256 cellar: :any, arm64_tahoe:   "46b31d58d104d67aca85187d2bfeb500cf814f617f270d20ad8ddf29c12fa424"
-    sha256 cellar: :any, arm64_sequoia: "7486e49553a44f502894451221eb7a9ea0a09d2c5fcd2659009f17163df3189a"
-    sha256               arm64_linux:   "e13276a00774ffa80bc4e2952e21dbe5525e7de2b3cdce19d9b30da6ab9041db"
-    sha256               x86_64_linux:  "5df3f4ef9b58db322e6b78388c04b490bfedd9607702ca048901021a46400ae1"
+    manifest_sha256 "3063b7ca94eb39cd4f4bba8ae166b1002023858e8ff6786bae26f41987daa3bf"
+    sha256 cellar: :any, arm64_tahoe:   "e31d3af1bb0b665cc18c9510ef75e6d8e32afa9f78a3b95653639995fbfcc541"
+    sha256 cellar: :any, arm64_sequoia: "9dd1c32dee3332288d9485a0c98abf333377fb6178116491f04f723ddf4cf9e2"
+    sha256               arm64_linux:   "d492416bc9f94c8eda1c9907c1a55d6d25729d8c4913e5a9ee9fb53987596f9d"
+    sha256               x86_64_linux:  "8f1b97f4bd8508534dd97964b31503465ff152d6b245e6c8eac103759dcbdfbd"
   end
 
   # populate version info lost from tarball ie. because not .git dir
