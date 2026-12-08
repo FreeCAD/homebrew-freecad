@@ -14,29 +14,14 @@ class FreecadAT263Py313Qt6 < Formula
     # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
     # run `brew cleanup` when editing local patch files on each subsequent `brew install`
     #---
-
-    # fix bld with cam/path wb failing test in test module, ie. test 46/47
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/75d7aeadfc17a28e7830342bce876fd51cf84d79/patches/freecad%401.1.1_py313_qt6-fix-cam-failing-tests.patch?full_index=1"
-      sha256 "0e4821678fa2dc0468a88af0528cf8e6fbf96e9c56aff6ea9937ec043745d3b3"
+    resource "addonmanager" do
+      url "https://github.com/freecad/addonmanager/archive/937b6877239dc78ef59eeefe8099e5f14243eda1.tar.gz"
+      sha256 "70b2fa7f3c58c0ea5be830de90d33369670ee6658f13aeb7684f1ea478528178"
     end
 
-    # fix bld with macos 26 and explicit template arugments
-    # https://github.com/FreeCAD/FreeCAD/issues/28983
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
-      sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
-    end
-
-    # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
-    resource "ondselsolver" do
-      url "https://github.com/FreeCAD/OndselSolver/archive/30e9b64e8bf881d438d4b88834f9ba3674865418.tar.gz"
-      sha256 "77646ca7d8cbc6dc4e8304439be2ff2b9aecf397e6349e63b3b06e65dfed79c3"
-    end
-
-    resource "googletest" do
-      url "https://github.com/google/googletest/releases/download/v1.15.2/googletest-1.15.2.tar.gz"
-      sha256 "7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926"
+    resource "coin" do
+      url "https://github.com/FreeCAD/coin/archive/dc05ca0469f2b3b10ea4a93b468d95b5a5374bac.tar.gz"
+      sha256 "8918a86b4548feda0fddcb44d676cc8bf23091505043cd71cfdcf37afc27714e"
     end
 
     resource "msgsl" do
@@ -44,9 +29,15 @@ class FreecadAT263Py313Qt6 < Formula
       sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
     end
 
-    resource "addonmanager" do
-      url "https://github.com/freecad/addonmanager/archive/937b6877239dc78ef59eeefe8099e5f14243eda1.tar.gz"
-      sha256 "70b2fa7f3c58c0ea5be830de90d33369670ee6658f13aeb7684f1ea478528178"
+    resource "pivy" do
+      url "https://github.com/FreeCAD/pivy/archive/515f038d32f163a976acd8a8cd9e8d26e1d0b884.tar.gz"
+      sha256 "9a7169062451a69a24748f70e2a1a0b729260b7640630b40b77893a0af20e9b8"
+    end
+
+    # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
+    resource "ondselsolver" do
+      url "https://github.com/FreeCAD/OndselSolver/archive/30e9b64e8bf881d438d4b88834f9ba3674865418.tar.gz"
+      sha256 "77646ca7d8cbc6dc4e8304439be2ff2b9aecf397e6349e63b3b06e65dfed79c3"
     end
   end
 
@@ -60,19 +51,6 @@ class FreecadAT263Py313Qt6 < Formula
 
   head do
     url "https://github.com/freecad/FreeCAD.git", branch: "main", shallow: false
-
-    # fix bld with cam/path wb failing test in test module, ie. test 46/47
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/75d7aeadfc17a28e7830342bce876fd51cf84d79/patches/freecad%401.1.1_py313_qt6-fix-cam-failing-tests.patch?full_index=1"
-      sha256 "0e4821678fa2dc0468a88af0528cf8e6fbf96e9c56aff6ea9937ec043745d3b3"
-    end
-
-    # fix bld with macos 26 and explicit template arugments
-    # https://github.com/FreeCAD/FreeCAD/issues/28983
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
-      sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
-    end
 
     patch do
       url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/1fde4f693950d77e8617c08921d50c1aba3f0a56/patches/freecad-0.20.2-cmake-find-xercesc.patch"
@@ -105,6 +83,8 @@ class FreecadAT263Py313Qt6 < Formula
   depends_on "freeimage"
   depends_on "freetype"
   depends_on "glew"
+  depends_on "googletest"
+  depends_on "harfbuzz"
   depends_on "hdf5"
   depends_on "icu4c@79" # because macos-15 bld err
   depends_on "libaec"
@@ -192,6 +172,8 @@ class FreecadAT263Py313Qt6 < Formula
     cmake_prefix_paths << Formula["freeimage"].prefix
     cmake_prefix_paths << Formula["freetype"].prefix
     cmake_prefix_paths << Formula["glew"].prefix
+    cmake_prefix_paths << Formula["googletest"].prefix
+    cmake_prefix_paths << Formula["harfbuzz"].prefix
     cmake_prefix_paths << Formula["hdf5"].prefix
     cmake_prefix_paths << Formula["icu4c@79"].prefix
     cmake_prefix_paths << Formula["libjpeg-turbo"].prefix
@@ -331,14 +313,16 @@ class FreecadAT263Py313Qt6 < Formula
 
     ninja_bin = formula_opt_bin("ninja")/"ninja"
 
+    # NOTE: tbb circa aug 2026 is giving missing header error ie. blocked_range.h
+    ENV.append "CFLAGS", "-isystem #{Formula["tbb"].include}"
+
     # bld err w/ 1.1.3 tarball due to SoFCOffscreenRenderer.cpp
     ENV.append "CXXFLAGS", "-isystem #{Formula["mesa-glu"].include}"
 
     # NOTE: when build with PCL enabled recent versions of pcl have updated to "imported targets"
     ENV.append "CXXFLAGS", "-isystem #{Formula["flann"].include}"
 
-    # NOTE: tbb circa aug 2026 is giving missing header error ie. blocked_range.h
-    ENV.append "CXXFLAGS", "-isystem #{Formula["tbb"].include}"
+    ENV.append "CXXFLAGS", "-isystem #{Formula["med-file"].include}"
 
     args = %W[
       -DHOMEBREW_PREFIX=#{hbp}
@@ -374,6 +358,8 @@ class FreecadAT263Py313Qt6 < Formula
       -DCMAKE_FIND_USE_CMAKE_SYSTEM_PATH=FALSE
 
       -DCMAKE_IGNORE_PATH=#{hbp}/Cellar/qt@5;#{hbp}/opt/qt@5;/lib64;/usr/lib64;
+
+      -DFREECAD_USE_EXTERNAL_COIN_PIVY:BOOL=OFF
       -L
     ]
 
@@ -400,10 +386,11 @@ class FreecadAT263Py313Qt6 < Formula
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
 
     # NOTE: resources have to be in the correct buildpath
-    resource("googletest").stage(buildpath/"tests/lib")
+    resource("addonmanager").stage(buildpath/"src/Mod/AddonManager")
+    resource("coin").stage(buildpath/"src/3rdParty/coin")
     resource("msgsl").stage(buildpath/"src/3rdParty/GSL")
     resource("ondselsolver").stage(buildpath/"src/3rdParty/OndselSolver")
-    resource("addonmanager").stage(buildpath/"src/3rdParty/AddonManager")
+    resource("pivy").stage(buildpath/"src/3rdParty/pivy")
 
     args.concat(args_macos_only) if OS.mac?
     args.concat(args_linux_only) if OS.linux?
@@ -419,21 +406,6 @@ class FreecadAT263Py313Qt6 < Formula
     inreplace "src/Gui/PythonWrapper.cpp",
       "# include <signalmanager.h>",
       "# include <signalmanager.h>\n# if __has_include(<pyobjectwrapper.h>)\n#  include <pyobjectwrapper.h>\n# endif"
-
-    # NOTE: macos 14 does not fully support C++20 extension of CTAD
-    # ... https://developer.apple.com/xcode/cpp/
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
-          "static inline const Gui::StyleParameters::ParameterDefinition _name_ \\",
-          "static inline const Gui::StyleParameters::ParameterDefinition<decltype(_defaultValue_)> _name_ \\"
-
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
-            "    /// Numeric value of the length.\n    " \
-            "double value;",
-            "    /// Numeric value of the length.\n    " \
-            "double value;\n\n    " \
-            "Numeric() = default;\n    " \
-            "Numeric(double v, std::string u = \"\") " \
-            ": value(v), unit(std::move(u)) {}"
 
     inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
             "        // The raw geometric shape.\n        " \
