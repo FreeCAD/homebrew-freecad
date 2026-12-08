@@ -323,6 +323,7 @@ class FreecadAT263Py313Qt6 < Formula
     ENV.append "CXXFLAGS", "-isystem #{Formula["flann"].include}"
 
     ENV.append "CXXFLAGS", "-isystem #{Formula["med-file"].include}"
+    ENV.append "CXXFLAGS", "-isystem #{Formula["pybind11"].include}"
 
     args = %W[
       -DHOMEBREW_PREFIX=#{hbp}
