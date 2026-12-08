@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
-class FreecadAT114Py313Qt6 < Formula
+class FreecadAT263Py313Qt6 < Formula
   desc "Parametric 3D modeler"
   homepage "https://freecad.org/"
   license "GPL-2.0-only"
-  revision 2
+  revision 1
 
   stable do
-    url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
-    sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
+    url "https://github.com/FreeCAD/FreeCAD/archive/refs/tags/26.3.tar.gz"
+    sha256 "0c48c685dad9c9ef61c7a310ff896acb35f6d58850a310ba1a90a06ac7489f68"
 
     # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
     # run `brew cleanup` when editing local patch files on each subsequent `brew install`
@@ -50,22 +50,13 @@ class FreecadAT114Py313Qt6 < Formula
     end
   end
 
-  bottle do
-    root_url "https://ghcr.io/v2/freecad/freecad"
-    manifest_sha256 "3063b7ca94eb39cd4f4bba8ae166b1002023858e8ff6786bae26f41987daa3bf"
-    sha256 cellar: :any, arm64_tahoe:   "e31d3af1bb0b665cc18c9510ef75e6d8e32afa9f78a3b95653639995fbfcc541"
-    sha256 cellar: :any, arm64_sequoia: "9dd1c32dee3332288d9485a0c98abf333377fb6178116491f04f723ddf4cf9e2"
-    sha256               arm64_linux:   "d492416bc9f94c8eda1c9907c1a55d6d25729d8c4913e5a9ee9fb53987596f9d"
-    sha256               x86_64_linux:  "8f1b97f4bd8508534dd97964b31503465ff152d6b245e6c8eac103759dcbdfbd"
-  end
-
   # populate version info lost from tarball ie. because not .git dir
   # NOTE: run the below 2 cmds in the git clone of the fc src dir
   # 1. `git rev-parse --short 1.1.3` wcref
   # 2. `git log -1 --format=%ci 1.1.3` wcdate
   PY_VER = "3.13".freeze
-  VERSION_COMMIT_REF = "145529fe74".freeze
-  VERSION_COMMIT_DATE = "2026-09-28 08:46:34 -0500".freeze
+  VERSION_COMMIT_REF = "bdfd04f951".freeze
+  VERSION_COMMIT_DATE = "2026-12-03 16:07:02 +0100".freeze
 
   head do
     url "https://github.com/freecad/FreeCAD.git", branch: "main", shallow: false
@@ -106,7 +97,6 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "fmt"
   depends_on "fontconfig" if OS.linux?
   depends_on "freecad/freecad/calculix@2.23"
-  depends_on "freecad/freecad/coin3d@4.0.8_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601" # uses py313
@@ -192,7 +182,6 @@ class FreecadAT114Py313Qt6 < Formula
     # cmake_prefix_paths << Formula["llvm"].prefix
     cmake_prefix_paths << Formula["boost"].prefix
     cmake_prefix_paths << Formula["calculix@2.23"].prefix
-    cmake_prefix_paths << Formula["coin3d@4.0.8_py313_qt6"].prefix
     cmake_prefix_paths << Formula["cups"].prefix
     cmake_prefix_paths << Formula["double-conversion"].prefix
     cmake_prefix_paths << Formula["doxygen"].prefix
