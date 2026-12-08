@@ -36,8 +36,8 @@ class FreecadAT263Py313Qt6 < Formula
 
     # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
     resource "ondselsolver" do
-      url "https://github.com/FreeCAD/OndselSolver/archive/30e9b64e8bf881d438d4b88834f9ba3674865418.tar.gz"
-      sha256 "77646ca7d8cbc6dc4e8304439be2ff2b9aecf397e6349e63b3b06e65dfed79c3"
+      url "https://github.com/FreeCAD/OndselSolver/archive/4be80eef02a3486cda0d78f3ccbb308d207a9639.tar.gz"
+      sha256 "701a5b6814114d3bd358700b4308e0c75c8fe86d24400d5accde0f3c11e3580a"
     end
   end
 
