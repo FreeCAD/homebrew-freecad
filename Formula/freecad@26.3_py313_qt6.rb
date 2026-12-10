@@ -320,6 +320,8 @@ class FreecadAT263Py313Qt6 < Formula
     # bld err w/ 1.1.3 tarball due to SoFCOffscreenRenderer.cpp
     ENV.append "CXXFLAGS", "-isystem #{Formula["mesa-glu"].include}"
 
+    ENV.append "CXXFLAGS", "-isystem #{Formula["mesa"].include}"
+
     # NOTE: when build with PCL enabled recent versions of pcl have updated to "imported targets"
     ENV.append "CXXFLAGS", "-isystem #{Formula["flann"].include}"
 
