@@ -156,6 +156,7 @@ class FreecadAT263Py313Qt6 < Formula
     puts "rpath: #{rpath}"
 
     ENV.remove "PATH", formula_opt_prefix("qt@5")/"bin"
+    ENV.remove "PATH", formula_opt_prefix("coin3d@4.0.8_py313_qt6")/"bin"
     puts "PATH=#{ENV["PATH"]}"
 
     cmake_prefix_paths = []
@@ -332,7 +333,7 @@ class FreecadAT263Py313Qt6 < Formula
       -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON
       -DCMAKE_BUILD_TYPE=RelWithDebInfo
 
-      -DBUILD_ENABLE_CXX_STD=20
+      -DBUILD_ENABLE_CXX_STD=23
 
       -GNinja
       -DCMAKE_MAKE_PROGRAM=#{ninja_bin}
@@ -384,7 +385,9 @@ class FreecadAT263Py313Qt6 < Formula
     ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("qt@5")/"Frameworks"
 
     ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("qt@5")/"include"
+    ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("coin3d@4.0.8_py313_qt6")/"include"
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
+    ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("coin3d@4.0.8_py313_qt6")/"lib"
 
     # NOTE: resources have to be in the correct buildpath
     resource("addonmanager").stage(buildpath/"src/Mod/AddonManager")
@@ -420,6 +423,12 @@ class FreecadAT263Py313Qt6 < Formula
     inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
             "GeometryBuilder(shape)",
             "GeometryBuilder{shape}"
+
+    # NOTE: AppleClang versions don't map to upstream LLVM; AppleClang 17 ~= LLVM 19 and handles C++23
+    inreplace buildpath/"cMake/FreeCAD_Helpers/CompilerChecksAndSetups.cmake",
+      "elseif(CMAKE_COMPILER_IS_CLANGXX AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 18.0)",
+      "elseif(CMAKE_COMPILER_IS_CLANGXX AND NOT CMAKE_CXX_COMPILER_ID STREQUAL \"AppleClang\" " \
+      "AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 18.0)"
 
     # debug, verify fix applied
     puts "----------------------------------------------------"
