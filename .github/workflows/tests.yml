@@ -326,6 +326,7 @@ jobs:
       - name: pre-create FreeCAD dirs on macos to allow test suite to run
         if: runner.os == 'macOS'
         run: |
+          #--------------------------------------------------------------------
           # FreeCAD's App::ApplicationDirectories::configurePaths() calls
           # create_directories() on NSHomeDirectory()-derived paths during
           # initConfig(). It ignores $HOME/FREECAD_USER_HOME, and the
@@ -333,12 +334,31 @@ jobs:
           # invocation aborts. Homebrew sandboxes build, test, and postinstall
           # on macOS, so this cannot be done from the formula.
           # TODO: file an upstream issue, ie. https://github.com/freecad/freecad/issues
-          # NOTE: the below variable will have to be defined / set more robustly
-          # due to new version scheme in the next freecad release ie. freecad v26.x
-          V=v1-1
-          mkdir -p ~/Library/Caches/FreeCAD/$V \
-                   ~/Library/Preferences/FreeCAD/$V \
-                   ~/Library/"Application Support"/FreeCAD/$V
+          #--------------------------------------------------------------------
+          tap_dir=$(brew --repo freecad/freecad)
+          formulae=()
+          while IFS= read -r f; do
+            formulae+=("freecad/freecad/$f")
+          done < <(find "$tap_dir/Formula" -name 'freecad*.rb' -exec basename {} .rb \;)
+          if [[ ${#formulae[@]} -eq 0 ]]; then
+            echo "::error:: no freecad formulae found in $tap_dir/Formula"
+            exit 1
+          fi
+          versions=$(brew info --json=v2 "${formulae[@]}" | jq -r '.formulae[].versions.stable' | sort -u)
+          while IFS= read -r ver; do
+            IFS=. read -r major minor _ <<< "$ver"
+            if [[ -z "$major" || -z "$minor" ]]; then
+              echo "::warning::skipping unparseable FreeCAD version '$ver'"
+              continue
+            fi
+            V="v${major}-${minor}"
+            echo "pre-creating FreeCAD state dirs for $V"
+            for d in ~/Library/Caches/FreeCAD \
+                     ~/Library/Preferences/FreeCAD \
+                     ~/Library/"Application Support"/FreeCAD; do
+              mkdir -p "$d/$V"
+            done
+          done <<< "$versions"
 
       - name: build bottle using test-bot for current formula
         id: build-bottle
