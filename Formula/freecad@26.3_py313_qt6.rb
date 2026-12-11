@@ -508,11 +508,22 @@ class FreecadAT263Py313Qt6 < Formula
 
        See the following github issue more info on this topic.
        https://github.com/FreeCAD/homebrew-freecad/issues/670
+
+    5. the following addtional env vars are set during the test run ie.
+       LANG, LC_ALL, PYTHONIOENCODING, PYTHONUTF8,
+       running the test suite because of the following issue,
+       https://github.com/FreeCAD/homebrew-freecad/issues/911#issuecomment-7608411081
     EOS
   end
 
   test do
-    env = { "FREECAD_USER_HOME" => testpath.to_s }
+    env = {
+      "FREECAD_USER_HOME" => testpath.to_s,
+      "LANG"              => "en_US.UTF-8",
+      "LC_ALL"            => "en_US.UTF-8",
+      "PYTHONIOENCODING"  => "utf-8",
+      "PYTHONUTF8"        => "1",
+    }
 
     if OS.mac?
       freecadcmd = prefix/"MacOS/FreeCADCmd"
