@@ -41,6 +41,15 @@ class FreecadAT263Py313Qt6 < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/freecad/freecad"
+    manifest_sha256 "8b0bba08539f953d1f2c475a20832f008118f986236556f9a4b4b7e03ee2ef3a"
+    sha256 cellar: :any, arm64_tahoe:   "de0c94d34ccb8195692a22d94189ac5036901b77572dcdc7fd1c4648156fea8b"
+    sha256 cellar: :any, arm64_sequoia: "f1ae433d93ab9980761069ddee07071c24fee4f142ff1e6353b97247457bae76"
+    sha256               arm64_linux:   "3accbb71f79f91a8989ab9cc4700f974c5282194273137a485fea3101e6cac34"
+    sha256               x86_64_linux:  "70a2a375fe3eae56f967db9c1a2ede5f61add359f2f601ae8f5031491258d54f"
+  end
+
   # populate version info lost from tarball ie. because not .git dir
   # NOTE: run the below 2 cmds in the git clone of the fc src dir
   # 1. `git rev-parse --short 1.1.3` wcref
