@@ -4,51 +4,10 @@
 class FreecadAT114Py313Qt6 < Formula
   desc "Parametric 3D modeler"
   homepage "https://freecad.org/"
+  url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
+  sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
   license "GPL-2.0-only"
-  revision 2
-
-  stable do
-    url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
-    sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
-
-    # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
-    # run `brew cleanup` when editing local patch files on each subsequent `brew install`
-    #---
-
-    # fix bld with cam/path wb failing test in test module, ie. test 46/47
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/75d7aeadfc17a28e7830342bce876fd51cf84d79/patches/freecad%401.1.1_py313_qt6-fix-cam-failing-tests.patch?full_index=1"
-      sha256 "0e4821678fa2dc0468a88af0528cf8e6fbf96e9c56aff6ea9937ec043745d3b3"
-    end
-
-    # fix bld with macos 26 and explicit template arugments
-    # https://github.com/FreeCAD/FreeCAD/issues/28983
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
-      sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
-    end
-
-    # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
-    resource "ondselsolver" do
-      url "https://github.com/FreeCAD/OndselSolver/archive/30e9b64e8bf881d438d4b88834f9ba3674865418.tar.gz"
-      sha256 "77646ca7d8cbc6dc4e8304439be2ff2b9aecf397e6349e63b3b06e65dfed79c3"
-    end
-
-    resource "googletest" do
-      url "https://github.com/google/googletest/releases/download/v1.15.2/googletest-1.15.2.tar.gz"
-      sha256 "7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926"
-    end
-
-    resource "msgsl" do
-      url "https://github.com/microsoft/GSL/archive/refs/tags/v4.1.0.tar.gz"
-      sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
-    end
-
-    resource "addonmanager" do
-      url "https://github.com/freecad/addonmanager/archive/937b6877239dc78ef59eeefe8099e5f14243eda1.tar.gz"
-      sha256 "70b2fa7f3c58c0ea5be830de90d33369670ee6658f13aeb7684f1ea478528178"
-    end
-  end
+  revision 3
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
@@ -57,36 +16,6 @@ class FreecadAT114Py313Qt6 < Formula
     sha256 cellar: :any, arm64_sequoia: "9dd1c32dee3332288d9485a0c98abf333377fb6178116491f04f723ddf4cf9e2"
     sha256               arm64_linux:   "d492416bc9f94c8eda1c9907c1a55d6d25729d8c4913e5a9ee9fb53987596f9d"
     sha256               x86_64_linux:  "8f1b97f4bd8508534dd97964b31503465ff152d6b245e6c8eac103759dcbdfbd"
-  end
-
-  # populate version info lost from tarball ie. because not .git dir
-  # NOTE: run the below 2 cmds in the git clone of the fc src dir
-  # 1. `git rev-parse --short 1.1.3` wcref
-  # 2. `git log -1 --format=%ci 1.1.3` wcdate
-  PY_VER = "3.13".freeze
-  VERSION_COMMIT_REF = "145529fe74".freeze
-  VERSION_COMMIT_DATE = "2026-09-28 08:46:34 -0500".freeze
-
-  head do
-    url "https://github.com/freecad/FreeCAD.git", branch: "main", shallow: false
-
-    # fix bld with cam/path wb failing test in test module, ie. test 46/47
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/75d7aeadfc17a28e7830342bce876fd51cf84d79/patches/freecad%401.1.1_py313_qt6-fix-cam-failing-tests.patch?full_index=1"
-      sha256 "0e4821678fa2dc0468a88af0528cf8e6fbf96e9c56aff6ea9937ec043745d3b3"
-    end
-
-    # fix bld with macos 26 and explicit template arugments
-    # https://github.com/FreeCAD/FreeCAD/issues/28983
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
-      sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
-    end
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/1fde4f693950d77e8617c08921d50c1aba3f0a56/patches/freecad-0.20.2-cmake-find-xercesc.patch"
-      sha256 "adb30f5d723672d1d54db4a236bce8a85e9bc9d0667ef88a7360e4cae1bb27c9"
-    end
   end
 
   keg_only :versioned_formula
@@ -143,9 +72,54 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "xerces-c"
   depends_on "yaml-cpp"
   depends_on "zlib-ng-compat"
+
   on_macos do
     depends_on macos: :ventura # because qt v6
   end
+
+  # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
+  resource "ondselsolver" do
+    url "https://github.com/FreeCAD/OndselSolver/archive/30e9b64e8bf881d438d4b88834f9ba3674865418.tar.gz"
+    sha256 "77646ca7d8cbc6dc4e8304439be2ff2b9aecf397e6349e63b3b06e65dfed79c3"
+  end
+
+  resource "googletest" do
+    url "https://github.com/google/googletest/releases/download/v1.15.2/googletest-1.15.2.tar.gz"
+    sha256 "7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926"
+  end
+
+  resource "msgsl" do
+    url "https://github.com/microsoft/GSL/archive/refs/tags/v4.1.0.tar.gz"
+    sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
+  end
+
+  resource "addonmanager" do
+    url "https://github.com/freecad/addonmanager/archive/937b6877239dc78ef59eeefe8099e5f14243eda1.tar.gz"
+    sha256 "70b2fa7f3c58c0ea5be830de90d33369670ee6658f13aeb7684f1ea478528178"
+  end
+
+  # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
+  # run `brew cleanup` when editing local patch files on each subsequent `brew install`
+  #---
+  patch do
+    url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/75d7aeadfc17a28e7830342bce876fd51cf84d79/patches/freecad%401.1.1_py313_qt6-fix-cam-failing-tests.patch?full_index=1"
+    sha256 "0e4821678fa2dc0468a88af0528cf8e6fbf96e9c56aff6ea9937ec043745d3b3"
+  end
+
+  # fix bld with macos 26 and explicit template arugments
+  # https://github.com/FreeCAD/FreeCAD/issues/28983
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
+    sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
+  end
+
+  # populate version info lost from tarball ie. because not .git dir
+  # NOTE: run the below 2 cmds in the git clone of the fc src dir
+  # 1. `git rev-parse --short 1.1.3` wcref
+  # 2. `git log -1 --format=%ci 1.1.3` wcdate
+  PY_VER = "3.13".freeze
+  VERSION_COMMIT_REF = "145529fe74".freeze
+  VERSION_COMMIT_DATE = "2026-09-28 08:46:34 -0500".freeze
 
   def install
     hbp = HOMEBREW_PREFIX
@@ -345,7 +319,7 @@ class FreecadAT114Py313Qt6 < Formula
     # bld err w/ 1.1.3 tarball due to SoFCOffscreenRenderer.cpp
     ENV.append "CXXFLAGS", "-isystem #{Formula["mesa-glu"].include}"
 
-    # NOTE: when build with PCL enabled recent versions of pcl have updated to "imported targets"
+    # NOTE: building with PCL enabled, recent versions of pcl have updated to "imported targets"
     ENV.append "CXXFLAGS", "-isystem #{Formula["flann"].include}"
 
     # NOTE: tbb circa aug 2026 is giving missing header error ie. blocked_range.h
