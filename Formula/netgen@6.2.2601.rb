@@ -8,7 +8,7 @@ class NetgenAT622601 < Formula
     tag:      "v6.2.2601",
     revision: "246352cf45534475117cedacbcb48eb15c21ed6a"
   license "LGPL-2.1-only"
-  revision 3
+  revision 4
   head "https://github.com/ngsolve/netgen.git", branch: "master"
 
   livecheck do
@@ -33,9 +33,15 @@ class NetgenAT622601 < Formula
   depends_on "llvm" => [:build, :test]
   depends_on "ninja" => :build
   depends_on "freecad/freecad/numpy@2.5.4_py313"
-  depends_on "opencascade"
+  depends_on "freecad/freecad/opencascade@8.0.2"
   depends_on "python@3.13"
   depends_on "zlib-ng-compat"
+
+  # OCCT 8 compatibility, included upstream in 6.2.2608
+  patch do
+    url "https://github.com/NGSolve/netgen/commit/e96aa9c121936f040545ff617eb0a6ceaa9c07d2.patch?full_index=1"
+    sha256 "6479e628b972b5d5d0a229024a41c399bb30a17c1fa5d513cef70192e12a0fe3"
+  end
 
   def install
     ENV["CC"] = formula_opt_bin("llvm")/"clang"
@@ -89,6 +95,12 @@ class NetgenAT622601 < Formula
         '"parentsurfaceelements", py::cpp_function([](Mesh & self)'
       s.gsub! "}, py::keep_alive<0,1>())",
         "}, py::keep_alive<0,1>()))"
+    end
+
+    # Avoid ambiguous NCollection_Array1 constructors with OCCT 8
+    inreplace "libsrc/occ/python_occ_shapes.cpp" do |s|
+      s.gsub! "vpoles.size()-1", "int(vpoles.size())-1"           # lines 2538, 2560
+      s.gsub! "vpoles.size()+degree", "int(vpoles.size())+degree" # lines 2539, 2540
     end
 
     system "cmake", "-S", ".", "-B", "build", *args
