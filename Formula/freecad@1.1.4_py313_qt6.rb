@@ -166,6 +166,7 @@ class FreecadAT114Py313Qt6 < Formula
     puts "rpath: #{rpath}"
 
     ENV.remove "PATH", formula_opt_prefix("qt@5")/"bin"
+    ENV.remove "PATH", formula_opt_prefix("coin3d")/"bin"
     puts "PATH=#{ENV["PATH"]}"
 
     cmake_prefix_paths = []
@@ -303,7 +304,10 @@ class FreecadAT114Py313Qt6 < Formula
                               .map(&:opt_lib)
                               .select(&:directory?)
 
-      install_rpath = [hbp/"lib", *unlinked_dep_libs].join(";")
+      # NOTE: hbp/lib must be last, linked core formulae can share a soname with
+      # our versioned deps but have a different ABI, ie. coin3d 4.0.10 vs
+      # coin3d@4.0.8_py313_qt6 (both libCoin.so.80)
+      install_rpath = [*unlinked_dep_libs, hbp/"lib"].join(";")
 
       args_linux_only = %W[
         -DX11_X11_INCLUDE_PATH=#{hbp}/opt/libx11/include/X11
@@ -384,11 +388,15 @@ class FreecadAT114Py313Qt6 < Formula
     # -L
 
     ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("qt@5")/"lib/pkgconfig"
+    ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("coin3d")/"lib/pkgconfig"
 
     ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("qt@5")/"Frameworks"
+    ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("coin3d")/"Frameworks"
 
     ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("qt@5")/"include"
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
+    ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("coin3d")/"include"
+    ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("coin3d")/"lib"
 
     # NOTE: resources have to be in the correct buildpath
     resource("googletest").stage(buildpath/"tests/lib")
