@@ -7,7 +7,7 @@ class FreecadAT114Py313Qt6 < Formula
   url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
   sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
   license "GPL-2.0-only"
-  revision 3
+  revision 4
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
@@ -22,7 +22,6 @@ class FreecadAT114Py313Qt6 < Formula
 
   depends_on "cmake" => :build
   depends_on "gcc" => :build # gfortran req for FEM WB
-  depends_on "lld" => :build if OS.linux?
   depends_on "ninja" => :build
   depends_on "pkg-config" => :build
   depends_on "swig" => :build
@@ -33,12 +32,12 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "expat"
   depends_on "flann"
   depends_on "fmt"
-  depends_on "fontconfig" if OS.linux?
   depends_on "freecad/freecad/calculix@2.23"
   depends_on "freecad/freecad/coin3d@4.0.8_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601" # uses py313
+  depends_on "freecad/freecad/opencascade@8.0.2"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
@@ -48,15 +47,8 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "icu4c@79" # because macos-15 bld err
   depends_on "libaec"
   depends_on "libomp"
-  depends_on "libx11" if OS.linux?
-  depends_on "llvm" if OS.linux?
-  depends_on "mesa" if OS.linux?
-  depends_on "mesa-glu" if OS.linux?
   depends_on "nlohmann-json"
   depends_on "numpy"
-  depends_on "open-mpi" if OS.linux?
-  depends_on "openblas" if OS.linux?
-  depends_on "opencascade"
   depends_on "orocos-kdl"
   depends_on "pcl"
   depends_on "pybind11"
@@ -75,6 +67,18 @@ class FreecadAT114Py313Qt6 < Formula
 
   on_macos do
     depends_on macos: :ventura # because qt v6
+  end
+
+  on_linux do
+    depends_on "lld" => :build
+    depends_on "fontconfig"
+    depends_on "libglvnd"
+    depends_on "libx11"
+    depends_on "llvm"
+    depends_on "mesa"
+    depends_on "mesa-glu"
+    depends_on "open-mpi"
+    depends_on "openblas"
   end
 
   # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
@@ -111,6 +115,12 @@ class FreecadAT114Py313Qt6 < Formula
   patch do
     url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
     sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
+  end
+
+  # fix bld with occ v8.x
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/compare/1.1.4...1003766aae83bd20856e7b00a6579bc7edb6bc60.diff?full_index=1"
+    sha256 "0a60e7f421b82cfed19fb837fb0473fb14ee7d5f82449a8c1022105f3fe11ed4"
   end
 
   # populate version info lost from tarball ie. because not .git dir
@@ -160,6 +170,7 @@ class FreecadAT114Py313Qt6 < Formula
     puts "rpath: #{rpath}"
 
     ENV.remove "PATH", formula_opt_prefix("qt@5")/"bin"
+    ENV.remove "PATH", formula_opt_prefix("coin3d")/"bin"
     puts "PATH=#{ENV["PATH"]}"
 
     cmake_prefix_paths = []
@@ -188,7 +199,7 @@ class FreecadAT114Py313Qt6 < Formula
     cmake_prefix_paths << Formula["med-file@5.0.0_py313"].prefix
     cmake_prefix_paths << Formula["netgen@6.2.2601"].prefix
     cmake_prefix_paths << Formula["nlohmann-json"].prefix
-    cmake_prefix_paths << Formula["opencascade"].prefix
+    cmake_prefix_paths << Formula["opencascade@8.0.2"].prefix
     cmake_prefix_paths << Formula["orocos-kdl"].prefix
     cmake_prefix_paths << Formula["pcl"].prefix
     cmake_prefix_paths << Formula["pkg-config"].prefix
@@ -212,6 +223,7 @@ class FreecadAT114Py313Qt6 < Formula
     if OS.linux?
       cmake_prefix_paths << Formula["fontconfig"].prefix
       cmake_prefix_paths << Formula["libx11"].prefix
+      cmake_prefix_paths << Formula["libglvnd"].prefix
       cmake_prefix_paths << Formula["libxcb"].prefix
       cmake_prefix_paths << Formula["llvm"].prefix
       cmake_prefix_paths << Formula["mesa"].prefix
@@ -297,7 +309,10 @@ class FreecadAT114Py313Qt6 < Formula
                               .map(&:opt_lib)
                               .select(&:directory?)
 
-      install_rpath = [hbp/"lib", *unlinked_dep_libs].join(";")
+      # NOTE: hbp/lib must be last, linked core formulae can share a soname with
+      # our versioned deps but have a different ABI, ie. coin3d 4.0.10 vs
+      # coin3d@4.0.8_py313_qt6 (both libCoin.so.80)
+      install_rpath = [*unlinked_dep_libs, hbp/"lib"].join(";")
 
       args_linux_only = %W[
         -DX11_X11_INCLUDE_PATH=#{hbp}/opt/libx11/include/X11
@@ -378,11 +393,15 @@ class FreecadAT114Py313Qt6 < Formula
     # -L
 
     ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("qt@5")/"lib/pkgconfig"
+    ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("coin3d")/"lib/pkgconfig"
 
     ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("qt@5")/"Frameworks"
+    ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("coin3d")/"Frameworks"
 
     ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("qt@5")/"include"
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
+    ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("coin3d")/"include"
+    ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("coin3d")/"lib"
 
     # NOTE: resources have to be in the correct buildpath
     resource("googletest").stage(buildpath/"tests/lib")
@@ -407,11 +426,11 @@ class FreecadAT114Py313Qt6 < Formula
 
     # NOTE: macos 14 does not fully support C++20 extension of CTAD
     # ... https://developer.apple.com/xcode/cpp/
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
+    inreplace "src/Gui/StyleParameters/ParameterManager.h",
           "static inline const Gui::StyleParameters::ParameterDefinition _name_ \\",
           "static inline const Gui::StyleParameters::ParameterDefinition<decltype(_defaultValue_)> _name_ \\"
 
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
+    inreplace "src/Gui/StyleParameters/ParameterManager.h",
             "    /// Numeric value of the length.\n    " \
             "double value;",
             "    /// Numeric value of the length.\n    " \
@@ -420,7 +439,7 @@ class FreecadAT114Py313Qt6 < Formula
             "Numeric(double v, std::string u = \"\") " \
             ": value(v), unit(std::move(u)) {}"
 
-    inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
+    inreplace "src/Mod/Import/App/dxf/ImpExpDxf.h",
             "        // The raw geometric shape.\n        " \
             "TopoDS_Shape shape;",
             "        // The raw geometric shape.\n        " \
@@ -429,9 +448,14 @@ class FreecadAT114Py313Qt6 < Formula
             "explicit GeometryBuilder(const TopoDS_Shape& s, " \
             "PrimitiveType t = PrimitiveType::None) : shape(s), type(t) {}"
 
-    inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
+    inreplace "src/Mod/Import/App/dxf/ImpExpDxf.h",
             "GeometryBuilder(shape)",
             "GeometryBuilder{shape}"
+
+    # Standard_Boolean is bool in OCCT 8, which corrupts binary STL reads
+    inreplace "src/3rdParty/salomesmesh/src/DriverSTL/DriverSTL_R_SMDS_Mesh.cpp",
+      "Standard_Boolean i;",
+      "unsigned int i;"
 
     # debug, verify fix applied
     puts "----------------------------------------------------"
