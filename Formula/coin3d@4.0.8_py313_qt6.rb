@@ -140,7 +140,11 @@ class Coin3dAT408Py313Qt6 < Formula
         inreplace files, before, after unless files.empty?
       end
 
-      ENV.append_path "CMAKE_PREFIX_PATH", prefix.to_s
+      # NOTE: this keg must come first, else pivy builds against a linked
+      # homebrew-core coin3d. coin >= 4.0.9 changed sizeof(SbString) but kept
+      # the libCoin.so.80 soname, which corrupts the heap at runtime
+      ENV.prepend_path "CMAKE_PREFIX_PATH", prefix
+      ENV.prepend "CPPFLAGS", "-I#{include}"
       ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix("python-setuptools")
 
       puts "----------------------------------------------------"
@@ -163,7 +167,7 @@ class Coin3dAT408Py313Qt6 < Formula
         end
       end
 
-      ENV["LDFLAGS"] = "-Wl,-rpath,#{opt_lib}"
+      ENV["LDFLAGS"] = "-L#{lib} -Wl,-rpath,#{opt_lib}"
 
       # NOTE: `--verbose` flag is on by default
       system python3, "-m", "pip", "install", *std_pip_args, "."
@@ -216,6 +220,15 @@ class Coin3dAT408Py313Qt6 < Formula
       import shiboken6
       from pivy.sogui import SoGui
       assert SoGui.init("test") is not None
+    EOS
+    # catches pivy being built against a different coin than it loads
+    system formula_opt_bin("python@3.13")/"python3.13", "-c", <<~EOS
+      from pivy import coin
+      f = coin.SoMFString()
+      for i, s in enumerate(["aaa", "bbb", "ccc"]):
+          f.set1Value(i, s)
+      out = [getattr(f[i], "getString", lambda: f[i])() for i in range(3)]
+      assert out == ["aaa", "bbb", "ccc"], out
     EOS
   end
 end
