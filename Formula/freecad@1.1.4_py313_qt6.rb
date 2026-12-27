@@ -39,7 +39,7 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601" # uses py313
-  depends_on "freecad/freecad/opencascade@8.02"
+  depends_on "freecad/freecad/opencascade@8.0.2"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
