@@ -5,7 +5,7 @@ class Coin3dAT408Py313Qt6 < Formula
   desc "Open Inventor 2.1 API implementation (Coin) with Python bindings (Pivy)"
   homepage "https://coin3d.github.io/"
   license all_of: ["BSD-3-Clause", "ISC"]
-  revision 4
+  revision 5
 
   stable do
     url "https://github.com/coin3d/coin/releases/download/v4.0.8/coin-4.0.8-src.tar.gz"
@@ -65,7 +65,10 @@ class Coin3dAT408Py313Qt6 < Formula
   depends_on "qt"
   depends_on "qtbase"
 
+  uses_from_macos "expat"
+
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxi"
     depends_on "mesa"
@@ -83,12 +86,15 @@ class Coin3dAT408Py313Qt6 < Formula
     # https://gitlab.archlinux.org/archlinux/packaging/packages/soqt/-/blob/main/PKGBUILD
     # https://gitlab.archlinux.org/archlinux/packaging/packages/python-pivy/-/blob/main/PKGBUILD
 
+    # Bundled expat exports XML_* symbols that clash with python's pyexpat on linux
+
     system "cmake", "-S", ".", "-B", "_build-coin",
                     "-DCMAKE_CXX_STANDARD=11",
                     "-DCOIN_BUILD_DOCUMENTATION=ON",
                     "-DCOIN_BUILD_DOCUMENTATION_MAN=ON",
                     "-DCMAKE_INSTALL_PREFIX=#{prefix}",
                     "-DCMAKE_INSTALL_LIBDIR=lib",
+                    "-DUSE_EXTERNAL_EXPAT=ON",
                     "-L"
     puts "----------------------------------------------------"
     puts "CMAKE_PREFIX_PATH=#{ENV["CMAKE_PREFIX_PATH"]}"
@@ -135,7 +141,11 @@ class Coin3dAT408Py313Qt6 < Formula
         inreplace files, before, after unless files.empty?
       end
 
-      ENV.append_path "CMAKE_PREFIX_PATH", prefix.to_s
+      # NOTE: this keg must come first, else pivy builds against a linked
+      # homebrew-core coin3d. coin >= 4.0.9 changed sizeof(SbString) but kept
+      # the libCoin.so.80 soname, which corrupts the heap at runtime
+      ENV.prepend_path "CMAKE_PREFIX_PATH", prefix
+      ENV.prepend "CPPFLAGS", "-I#{include}"
       ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix("python-setuptools")
 
       puts "----------------------------------------------------"
@@ -158,7 +168,7 @@ class Coin3dAT408Py313Qt6 < Formula
         end
       end
 
-      ENV["LDFLAGS"] = "-Wl,-rpath,#{opt_lib}"
+      ENV["LDFLAGS"] = "-L#{lib} -Wl,-rpath,#{opt_lib}"
 
       # NOTE: `--verbose` flag is on by default
       system python3, "-m", "pip", "install", *std_pip_args, "."
@@ -196,7 +206,7 @@ class Coin3dAT408Py313Qt6 < Formula
     opengl_flags = if OS.mac?
       ["-Wl,-framework,OpenGL"]
     else
-      ["-L#{formula_opt_lib("mesa")}", "-lGL"]
+      ["-L#{formula_opt_lib("libglvnd")}", "-lGL"]
     end
 
     system ENV.cc, "test.cpp", "-L#{lib}", "-lCoin", *opengl_flags, "-o", "test", "-I#{coin3d_py313_include}"
@@ -211,6 +221,15 @@ class Coin3dAT408Py313Qt6 < Formula
       import shiboken6
       from pivy.sogui import SoGui
       assert SoGui.init("test") is not None
+    EOS
+    # catches pivy being built against a different coin than it loads
+    system formula_opt_bin("python@3.13")/"python3.13", "-c", <<~EOS
+      from pivy import coin
+      f = coin.SoMFString()
+      for i, s in enumerate(["aaa", "bbb", "ccc"]):
+          f.set1Value(i, s)
+      out = [getattr(f[i], "getString", lambda: f[i])() for i in range(3)]
+      assert out == ["aaa", "bbb", "ccc"], out
     EOS
   end
 end
