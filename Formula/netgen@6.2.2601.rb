@@ -21,10 +21,11 @@ class NetgenAT622601 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    sha256 cellar: :any, arm64_tahoe:   "23232163c7f1ec690377f9f0fae223be01bc5dd51a1ab3b3f6e87059313bdd5a"
-    sha256 cellar: :any, arm64_sequoia: "08d3835ee6a93c352e13342e1452dcb0efee94c8d39691d71a45799109e23970"
-    sha256               arm64_linux:   "c02b2fec3ed3f8b6a77e7017dd7a4b012753d5ded2b1e821040118ba49b5e9b4"
-    sha256               x86_64_linux:  "2e06860ac2abc541a4bdca0c7897604aa02163648cdf51eff102abe2e613f3a2"
+    manifest_sha256 "9b7b851ba58039255457e7afa7775690b16618c7f08a526fdf35a3c7580ac088"
+    sha256 cellar: :any, arm64_tahoe:   "c15a0bfe4882de86172280dc7fa61ed46f8f6c655ed0a891282aa543a72df7d9"
+    sha256 cellar: :any, arm64_sequoia: "036759104bc873eee36e9885e013789c672f9e8e2a1cbfdc488bcb211c062898"
+    sha256               arm64_linux:   "4ea30074dd109400af999805b6585a8a4d84d626d1a05c8c215a3560db4e2311"
+    sha256               x86_64_linux:  "9fcd8140bd6ac5312eba190a909e5d16ae4856c25d972e077d1aecfcad1fd0df"
   end
 
   keg_only :versioned_formula
