@@ -5,7 +5,7 @@ class Coin3dAT408Py313Qt6 < Formula
   desc "Open Inventor 2.1 API implementation (Coin) with Python bindings (Pivy)"
   homepage "https://coin3d.github.io/"
   license all_of: ["BSD-3-Clause", "ISC"]
-  revision 4
+  revision 5
 
   stable do
     url "https://github.com/coin3d/coin/releases/download/v4.0.8/coin-4.0.8-src.tar.gz"
@@ -65,6 +65,8 @@ class Coin3dAT408Py313Qt6 < Formula
   depends_on "qt"
   depends_on "qtbase"
 
+  uses_from_macos "expat"
+
   on_linux do
     depends_on "libx11"
     depends_on "libxi"
@@ -83,12 +85,15 @@ class Coin3dAT408Py313Qt6 < Formula
     # https://gitlab.archlinux.org/archlinux/packaging/packages/soqt/-/blob/main/PKGBUILD
     # https://gitlab.archlinux.org/archlinux/packaging/packages/python-pivy/-/blob/main/PKGBUILD
 
+    # Bundled expat exports XML_* symbols that clash with python's pyexpat on linux
+
     system "cmake", "-S", ".", "-B", "_build-coin",
                     "-DCMAKE_CXX_STANDARD=11",
                     "-DCOIN_BUILD_DOCUMENTATION=ON",
                     "-DCOIN_BUILD_DOCUMENTATION_MAN=ON",
                     "-DCMAKE_INSTALL_PREFIX=#{prefix}",
                     "-DCMAKE_INSTALL_LIBDIR=lib",
+                    "-DUSE_EXTERNAL_EXPAT=ON",
                     "-L"
     puts "----------------------------------------------------"
     puts "CMAKE_PREFIX_PATH=#{ENV["CMAKE_PREFIX_PATH"]}"
