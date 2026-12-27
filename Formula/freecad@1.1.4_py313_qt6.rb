@@ -39,6 +39,7 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601" # uses py313
+  depends_on "freecad/freecad/opencascade@8.02"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
@@ -56,7 +57,6 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "numpy"
   depends_on "open-mpi" if OS.linux?
   depends_on "openblas" if OS.linux?
-  depends_on "opencascade"
   depends_on "orocos-kdl"
   depends_on "pcl"
   depends_on "pybind11"
@@ -111,6 +111,12 @@ class FreecadAT114Py313Qt6 < Formula
   patch do
     url "https://github.com/FreeCAD/FreeCAD/commit/7c57a764ccd8258fa6bc2b5dfbcead00976c0e94.patch?full_index=1"
     sha256 "0a1a00cdbe96eac06ed757c69b23225632d036d97dd472410e04e8736bd6547d"
+  end
+
+  # fix bld with occ v8.x
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/compare/1.1.4...1003766aae83bd20856e7b00a6579bc7edb6bc60.diff?full_index=1"
+    sha256 "0a60e7f421b82cfed19fb837fb0473fb14ee7d5f82449a8c1022105f3fe11ed4"
   end
 
   # populate version info lost from tarball ie. because not .git dir
@@ -188,7 +194,7 @@ class FreecadAT114Py313Qt6 < Formula
     cmake_prefix_paths << Formula["med-file@5.0.0_py313"].prefix
     cmake_prefix_paths << Formula["netgen@6.2.2601"].prefix
     cmake_prefix_paths << Formula["nlohmann-json"].prefix
-    cmake_prefix_paths << Formula["opencascade"].prefix
+    cmake_prefix_paths << Formula["opencascade@8.0.2"].prefix
     cmake_prefix_paths << Formula["orocos-kdl"].prefix
     cmake_prefix_paths << Formula["pcl"].prefix
     cmake_prefix_paths << Formula["pkg-config"].prefix
