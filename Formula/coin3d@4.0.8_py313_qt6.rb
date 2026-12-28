@@ -68,6 +68,7 @@ class Coin3dAT408Py313Qt6 < Formula
   uses_from_macos "expat"
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "libxi"
     depends_on "mesa"
@@ -205,7 +206,7 @@ class Coin3dAT408Py313Qt6 < Formula
     opengl_flags = if OS.mac?
       ["-Wl,-framework,OpenGL"]
     else
-      ["-L#{formula_opt_lib("mesa")}", "-lGL"]
+      ["-L#{formula_opt_lib("libglvnd")}", "-lGL"]
     end
 
     system ENV.cc, "test.cpp", "-L#{lib}", "-lCoin", *opengl_flags, "-o", "test", "-I#{coin3d_py313_include}"
