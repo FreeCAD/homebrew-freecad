@@ -7,7 +7,7 @@ class FreecadAT114Py313Qt6 < Formula
   url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
   sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
   license "GPL-2.0-only"
-  revision 5
+  revision 4
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
