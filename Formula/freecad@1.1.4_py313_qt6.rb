@@ -7,7 +7,7 @@ class FreecadAT114Py313Qt6 < Formula
   url "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/freecad_source_1.1.4.tar.gz"
   sha256 "674f2c42dc060b71c8b052c70b04a9a995dde6cb868fe568615d3ff3f2717748"
   license "GPL-2.0-only"
-  revision 4
+  revision 5
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
@@ -22,7 +22,6 @@ class FreecadAT114Py313Qt6 < Formula
 
   depends_on "cmake" => :build
   depends_on "gcc" => :build # gfortran req for FEM WB
-  depends_on "lld" => :build if OS.linux?
   depends_on "ninja" => :build
   depends_on "pkg-config" => :build
   depends_on "swig" => :build
@@ -33,7 +32,6 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "expat"
   depends_on "flann"
   depends_on "fmt"
-  depends_on "fontconfig" if OS.linux?
   depends_on "freecad/freecad/calculix@2.23"
   depends_on "freecad/freecad/coin3d@4.0.8_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
@@ -49,14 +47,8 @@ class FreecadAT114Py313Qt6 < Formula
   depends_on "icu4c@79" # because macos-15 bld err
   depends_on "libaec"
   depends_on "libomp"
-  depends_on "libx11" if OS.linux?
-  depends_on "llvm" if OS.linux?
-  depends_on "mesa" if OS.linux?
-  depends_on "mesa-glu" if OS.linux?
   depends_on "nlohmann-json"
   depends_on "numpy"
-  depends_on "open-mpi" if OS.linux?
-  depends_on "openblas" if OS.linux?
   depends_on "orocos-kdl"
   depends_on "pcl"
   depends_on "pybind11"
@@ -75,6 +67,18 @@ class FreecadAT114Py313Qt6 < Formula
 
   on_macos do
     depends_on macos: :ventura # because qt v6
+  end
+
+  on_linux do
+    depends_on "lld" => :build
+    depends_on "fontconfig"
+    depends_on "libglvnd"
+    depends_on "libx11"
+    depends_on "llvm"
+    depends_on "mesa"
+    depends_on "mesa-glu"
+    depends_on "open-mpi"
+    depends_on "openblas"
   end
 
   # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
@@ -219,6 +223,7 @@ class FreecadAT114Py313Qt6 < Formula
     if OS.linux?
       cmake_prefix_paths << Formula["fontconfig"].prefix
       cmake_prefix_paths << Formula["libx11"].prefix
+      cmake_prefix_paths << Formula["libglvnd"].prefix
       cmake_prefix_paths << Formula["libxcb"].prefix
       cmake_prefix_paths << Formula["llvm"].prefix
       cmake_prefix_paths << Formula["mesa"].prefix
@@ -421,11 +426,11 @@ class FreecadAT114Py313Qt6 < Formula
 
     # NOTE: macos 14 does not fully support C++20 extension of CTAD
     # ... https://developer.apple.com/xcode/cpp/
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
+    inreplace "src/Gui/StyleParameters/ParameterManager.h",
           "static inline const Gui::StyleParameters::ParameterDefinition _name_ \\",
           "static inline const Gui::StyleParameters::ParameterDefinition<decltype(_defaultValue_)> _name_ \\"
 
-    inreplace buildpath/"src/Gui/StyleParameters/ParameterManager.h",
+    inreplace "src/Gui/StyleParameters/ParameterManager.h",
             "    /// Numeric value of the length.\n    " \
             "double value;",
             "    /// Numeric value of the length.\n    " \
@@ -434,7 +439,7 @@ class FreecadAT114Py313Qt6 < Formula
             "Numeric(double v, std::string u = \"\") " \
             ": value(v), unit(std::move(u)) {}"
 
-    inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
+    inreplace "src/Mod/Import/App/dxf/ImpExpDxf.h",
             "        // The raw geometric shape.\n        " \
             "TopoDS_Shape shape;",
             "        // The raw geometric shape.\n        " \
@@ -443,9 +448,14 @@ class FreecadAT114Py313Qt6 < Formula
             "explicit GeometryBuilder(const TopoDS_Shape& s, " \
             "PrimitiveType t = PrimitiveType::None) : shape(s), type(t) {}"
 
-    inreplace buildpath/"src/Mod/Import/App/dxf/ImpExpDxf.h",
+    inreplace "src/Mod/Import/App/dxf/ImpExpDxf.h",
             "GeometryBuilder(shape)",
             "GeometryBuilder{shape}"
+
+    # Standard_Boolean is bool in OCCT 8, which corrupts binary STL reads
+    inreplace "src/3rdParty/salomesmesh/src/DriverSTL/DriverSTL_R_SMDS_Mesh.cpp",
+      "Standard_Boolean i;",
+      "unsigned int i;"
 
     # debug, verify fix applied
     puts "----------------------------------------------------"
