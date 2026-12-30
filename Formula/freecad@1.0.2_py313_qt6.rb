@@ -49,7 +49,7 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "freetype"
   depends_on "glew"
   depends_on "hdf5"
-  depends_on "icu4c"
+  depends_on "icu4c@79"
   depends_on "libaec"
   depends_on "libomp"
   depends_on "nlohmann-json"
@@ -211,7 +211,7 @@ class FreecadAT102Py313Qt6 < Formula
     cmake_prefix_paths << Formula["freetype"].prefix
     cmake_prefix_paths << Formula["glew"].prefix
     cmake_prefix_paths << Formula["hdf5"].prefix
-    cmake_prefix_paths << Formula["icu4c"].prefix
+    cmake_prefix_paths << Formula["icu4c@79"].prefix
     cmake_prefix_paths << Formula["libjpeg-turbo"].prefix
     cmake_prefix_paths << Formula["libaec"].prefix
     cmake_prefix_paths << Formula["libomp"].prefix
