@@ -20,6 +20,8 @@ class OpencascadeAT793 < Formula
     end
   end
 
+  keg_only :versioned_formula
+
   depends_on "cmake" => [:build, :test]
   depends_on "doxygen" => :build
   depends_on "rapidjson" => :build
