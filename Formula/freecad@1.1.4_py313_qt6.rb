@@ -11,11 +11,11 @@ class FreecadAT114Py313Qt6 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
-    manifest_sha256 "163ce274d64cff95adf75edb8a17253074e08b9f704f6c7db662c98245091cf3"
-    sha256 cellar: :any, arm64_tahoe:   "2b905ff6ab9a27b633cc3c862c2a8605f259ac34cd32bb0f443db4d46e1abac5"
-    sha256 cellar: :any, arm64_sequoia: "cbf6bf79f3f1fc02b10bcb2e41a1817ccb3d7657adbdf05883aa2bd763d3dbc1"
-    sha256               arm64_linux:   "0d27aa313ccc3474afd244985c8ca328b889855c0afeaebe1fefc99485056aa6"
-    sha256               x86_64_linux:  "1fafcbeb1941547f0785b86c12445722c6ed99aca74e988c36c9ee2f082e402d"
+    manifest_sha256 "ae996fc7d754fe95918a66733357657d4cdbf8474cf723738fbda397efe4d2f3"
+    sha256 cellar: :any, arm64_tahoe:   "8ae5a460378f23cdae584c5a51a183de52fda3cab62c5ccb089c16e7237b9a75"
+    sha256 cellar: :any, arm64_sequoia: "b055675114b8d0bf0cc82c6044551536d91ab8e6ef51f50a0f3fad481fa8b8ff"
+    sha256               arm64_linux:   "b0cdb68c918a3eb413a92ed4ef7205009f5bb39bbc6db9685d1e67cc357c8f1d"
+    sha256               x86_64_linux:  "b5bcb56119f497af745bd7fcf02a23232a8c93272b870df079404ef3aeebfbb3"
   end
 
   keg_only :versioned_formula
