@@ -331,6 +331,20 @@ class FreecadAT102Py313Qt6 < Formula
       linux_linker_flags = "-L#{HOMEBREW_PREFIX}/opt/gcc/lib/gcc/current " \
                            "-Wl,-rpath,#{HOMEBREW_PREFIX}/opt/gcc/lib/gcc/current"
 
+      # NOTE: keg-only and versioned (@) runtime deps may not be linked into #{hbp}/lib,
+      # ie. icu4c@79 is not keg-only on linux but can be left unlinked when another icu4c@ is linked
+      # ... thus causing rpath issues on *nix based systems
+      unlinked_dep_libs = deps.reject(&:build?)
+                              .map(&:to_formula)
+                              .select { |f| f.keg_only? || f.versioned_formula? }
+                              .map(&:opt_lib)
+                              .select(&:directory?)
+
+      # NOTE: hbp/lib must be last, linked core formulae can share a soname with
+      # our versioned deps but have a different ABI, ie. coin3d 4.0.10 vs
+      # coin3d@4.0.8_py313_qt6 (both libCoin.so.80)
+      install_rpath = [*unlinked_dep_libs, hbp/"lib"].join(";")
+
       args_linux_only = %W[
         -DX11_X11_INCLUDE_PATH=#{hbp}/opt/libx11/include/X11
         -DCMAKE_C_COMPILER=#{clang_cc}
@@ -339,6 +353,8 @@ class FreecadAT102Py313Qt6 < Formula
         -DCMAKE_AR=#{clang_ar}
         -DOPENGL_GLU_INCLUDE_DIR=#{openglu_inc_dir}
         -DCMAKE_EXE_LINKER_FLAGS=#{linux_linker_flags}
+
+        -DCMAKE_INSTALL_RPATH=#{install_rpath}
       ]
     end
 
