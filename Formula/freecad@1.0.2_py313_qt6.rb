@@ -28,7 +28,6 @@ class FreecadAT102Py313Qt6 < Formula
 
   depends_on "cmake" => :build
   depends_on "gcc" => :build
-  depends_on "lld" => :build if OS.linux?
   depends_on "ninja" => :build
   depends_on "pkg-config" => :build
   depends_on "swig" => :build
@@ -38,7 +37,6 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "doxygen"
   depends_on "expat"
   depends_on "fmt"
-  depends_on "fontconfig" if OS.linux?
   depends_on "freecad/freecad/calculix@2.23"
   depends_on "freecad/freecad/coin3d@4.0.7_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
@@ -53,14 +51,8 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "icu4c"
   depends_on "libaec"
   depends_on "libomp"
-  depends_on "libx11" if OS.linux?
-  depends_on "llvm" if OS.linux?
-  depends_on "mesa" if OS.linux?
-  depends_on "mesa-glu" if OS.linux?
   depends_on "nlohmann-json"
   depends_on "numpy"
-  depends_on "open-mpi" if OS.linux?
-  depends_on "openblas" if OS.linux?
   depends_on "opencascade"
   depends_on "orocos-kdl"
   depends_on "pcl"
@@ -83,6 +75,14 @@ class FreecadAT102Py313Qt6 < Formula
   end
 
   on_linux do
+    depends_on "lld" => :build
+    depends_on "fontconfig"
+    depends_on "libx11"
+    depends_on "llvm"
+    depends_on "mesa"
+    depends_on "mesa-glu"
+    depends_on "open-mpi"
+    depends_on "openblas"
   end
 
   resource "ondselsolver" do
