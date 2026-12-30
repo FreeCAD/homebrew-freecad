@@ -9,7 +9,13 @@ class FreecadAT102Py313Qt6 < Formula
   license "GPL-2.0-only"
   revision 6
 
+  # populate version info lost from tarball ie. because not .git dir
+  # NOTE: run the below 2 cmds in the git clone of the fc src dir
+  # 1. `git rev-parse --short 1.1.3` wcref
+  # 2. `git log -1 --format=%ci 1.1.3` wcdate
   PY_VER = "3.13".freeze
+  VERSION_COMMIT_REF = "916c9d3".freeze
+  VERSION_COMMIT_DATE = "2025-09-26 23:31:58 +0000".freeze
 
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
