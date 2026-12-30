@@ -4,108 +4,24 @@
 class FreecadAT102Py313Qt6 < Formula
   desc "Parametric 3D modeler"
   homepage "https://freecad.org/"
+  url "https://github.com/FreeCAD/FreeCAD/archive/refs/tags/1.0.2.tar.gz"
+  sha256 "228ee52f00627c7d8fa61998179deb01865ece69390829feb1300228d24f7e9e"
   license "GPL-2.0-only"
-  revision 5
+  revision 6
 
   PY_VER = "3.13".freeze
 
   # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
   # run `brew cleanup` when editing local patch files on each subsequent `brew install`
   #---
-  stable do
-    url "https://github.com/FreeCAD/FreeCAD/archive/refs/tags/1.0.2.tar.gz"
-    sha256 "228ee52f00627c7d8fa61998179deb01865ece69390829feb1300228d24f7e9e"
 
-    # fix bld with qt v6.11
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/3afc58c6be7a6441e91bf474755edf78880beb1f.patch?full_index=1"
-      sha256 "0dc578332bb051d259d77773362f3d6e0daf7be9c764cc3e6d6adf29f4658a93"
-    end
-
-    # fix build with newer versions of PCL ie. >= 1.15
-    patch do
-      url "https://github.com/freecad/freecad/commit/d9e731ca94abc14808ebeed208617116f6d5ea4a.patch?full_index=1"
-      sha256 "e6d403d2a31333c5a5579cc43a921d4674e3880384a59d760fdd9e4d125aa1ee"
-    end
-
-    # fix build with netgen v6.2.2601 or newer
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/e595cc49f2655718f5e6202b8e3c4dde273bb692.patch?full_index=1"
-      sha256 "7d0192ed401f256597e40a4c287f18ff69a4f89cb84d1e7db92d89aa44b01178"
-    end
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/9fc9f20790799beb411e638f87a31b76a34d29e2/patches/freecad%401.0.2_py313_qt6-fix-bld-with-boost-v189.patch"
-      sha256 "d9d04550d78a930078be1c3507272bccdb80394ef7e299e361b34d75b110b110"
-    end
-
-    # fix build with eigen v5
-    patch do
-      url "https://github.com/FreeCAD/FreeCAD/commit/378dd20b0a68a02b821610ffe3af379168507913.patch?full_index=1"
-      sha256 "b9f3d31a0308d3a7c13e87db573a34884698fef32f2bae8ff8587f0cd3871e0f"
-    end
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/e78eeda91a16658ce4954114b5fdb85b7e72e774/patches/freecad%400.21.2_py310-hdf5-fix-cmake-reruns.patch"
-      sha256 "b1becbdc867e96aa1bfe8d8fd1c1b01053b2ce5d1d9483cd0ed19b2d2c6f387f"
-    end
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/1fde4f693950d77e8617c08921d50c1aba3f0a56/patches/freecad-0.20.2-cmake-find-xercesc.patch"
-      sha256 "adb30f5d723672d1d54db4a236bce8a85e9bc9d0667ef88a7360e4cae1bb27c9"
-    end
-
-    patch do
-      on_linux do
-        url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/0e3bdef3b239a1f81e07bf774ae799819f3cea90/patches/freecad%401.0.0_py312-linuxbrew-fix-missing-headers.patch"
-        sha256 "7c7e0376e676096d32bbf05e23ab10556e50ef54effff7777d325bda490dde11"
-      end
-    end
-
-    # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
-    resource "ondselsolver" do
-      url "https://github.com/Ondsel-Development/OndselSolver/archive/09d6175a2ba69e7016fcecc4f384946a2f84f92d.tar.gz"
-      sha256 "890fb6ddeb1b42face95854689ff7b96c926c368b7d616d9e31e4b35f79ddde8"
-    end
-
-    resource "googletest" do
-      url "https://github.com/google/googletest/releases/download/v1.15.2/googletest-1.15.2.tar.gz"
-      sha256 "7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926"
-    end
-
-    resource "msgsl" do
-      url "https://github.com/microsoft/GSL/archive/refs/tags/v4.1.0.tar.gz"
-      sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
-    end
-  end
-
+  # fix bld with qt v6.11
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
     sha256 cellar: :any, arm64_tahoe:   "4abfa0021ab76ca15b83152e7978912279aea820f8cbad59371bc7923b118a64"
     sha256 cellar: :any, arm64_sequoia: "c5ef023c642667e2d9f9dc1956d31c90ba63f788086a3de5216ae4b3c823819b"
     sha256 cellar: :any, arm64_sonoma:  "8b318907ea69f8452955d9bd220810af59c1fa339b3983a07f7a7b511c1c2516"
     sha256               x86_64_linux:  "c8594608887439f0d22cbbf62f57b83440d3876d1521ad78bc9d056d1be934fe"
-  end
-
-  head do
-    url "https://github.com/freecad/FreeCAD.git", branch: "main", shallow: false
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/e78eeda91a16658ce4954114b5fdb85b7e72e774/patches/freecad%400.21.2_py310-hdf5-fix-cmake-reruns.patch"
-      sha256 "b1becbdc867e96aa1bfe8d8fd1c1b01053b2ce5d1d9483cd0ed19b2d2c6f387f"
-    end
-
-    patch do
-      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/1fde4f693950d77e8617c08921d50c1aba3f0a56/patches/freecad-0.20.2-cmake-find-xercesc.patch"
-      sha256 "adb30f5d723672d1d54db4a236bce8a85e9bc9d0667ef88a7360e4cae1bb27c9"
-    end
-
-    patch do
-      on_linux do
-        url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/0e3bdef3b239a1f81e07bf774ae799819f3cea90/patches/freecad%401.0.0_py312-linuxbrew-fix-missing-headers.patch"
-        sha256 "7c7e0376e676096d32bbf05e23ab10556e50ef54effff7777d325bda490dde11"
-      end
-    end
   end
 
   keg_only :versioned_formula
@@ -115,9 +31,9 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "lld" => :build if OS.linux?
   depends_on "ninja" => :build
   depends_on "pkg-config" => :build
-  depends_on "swig" => :build # gfortran req for FEM WB
+  depends_on "swig" => :build
   depends_on "boost"
-  depends_on "cups" # qt6
+  depends_on "cups"
   depends_on "cython"
   depends_on "doxygen"
   depends_on "expat"
@@ -127,7 +43,7 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "freecad/freecad/coin3d@4.0.7_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
-  depends_on "freecad/freecad/netgen@6.2.2601" # uses py313
+  depends_on "freecad/freecad/netgen@6.2.2601"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
@@ -155,15 +71,81 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "qtsvg"
   depends_on "qttools"
   depends_on "tbb"
-  depends_on "vtk" # upstream homebrew-core vtk indirect link due to pcl
+  depends_on "vtk"
   depends_on "vulkan-headers"
   depends_on "webp"
   depends_on "xerces-c"
   depends_on "yaml-cpp"
   depends_on "zlib-ng-compat"
+
   on_macos do
     depends_on macos: :ventura # because qt v6
   end
+
+  on_linux do
+  end
+
+  resource "ondselsolver" do
+    url "https://github.com/Ondsel-Development/OndselSolver/archive/09d6175a2ba69e7016fcecc4f384946a2f84f92d.tar.gz"
+    sha256 "890fb6ddeb1b42face95854689ff7b96c926c368b7d616d9e31e4b35f79ddde8"
+  end
+
+  resource "googletest" do
+    url "https://github.com/google/googletest/releases/download/v1.15.2/googletest-1.15.2.tar.gz"
+    sha256 "7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926"
+  end
+
+  resource "msgsl" do
+    url "https://github.com/microsoft/GSL/archive/refs/tags/v4.1.0.tar.gz"
+    sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
+  end
+
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/commit/3afc58c6be7a6441e91bf474755edf78880beb1f.patch?full_index=1"
+    sha256 "0dc578332bb051d259d77773362f3d6e0daf7be9c764cc3e6d6adf29f4658a93"
+  end
+
+  # fix build with newer versions of PCL ie. >= 1.15
+  patch do
+    url "https://github.com/freecad/freecad/commit/d9e731ca94abc14808ebeed208617116f6d5ea4a.patch?full_index=1"
+    sha256 "e6d403d2a31333c5a5579cc43a921d4674e3880384a59d760fdd9e4d125aa1ee"
+  end
+
+  # fix build with netgen v6.2.2601 or newer
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/commit/e595cc49f2655718f5e6202b8e3c4dde273bb692.patch?full_index=1"
+    sha256 "7d0192ed401f256597e40a4c287f18ff69a4f89cb84d1e7db92d89aa44b01178"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/9fc9f20790799beb411e638f87a31b76a34d29e2/patches/freecad%401.0.2_py313_qt6-fix-bld-with-boost-v189.patch"
+    sha256 "d9d04550d78a930078be1c3507272bccdb80394ef7e299e361b34d75b110b110"
+  end
+
+  # fix build with eigen v5
+  patch do
+    url "https://github.com/FreeCAD/FreeCAD/commit/378dd20b0a68a02b821610ffe3af379168507913.patch?full_index=1"
+    sha256 "b9f3d31a0308d3a7c13e87db573a34884698fef32f2bae8ff8587f0cd3871e0f"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/e78eeda91a16658ce4954114b5fdb85b7e72e774/patches/freecad%400.21.2_py310-hdf5-fix-cmake-reruns.patch"
+    sha256 "b1becbdc867e96aa1bfe8d8fd1c1b01053b2ce5d1d9483cd0ed19b2d2c6f387f"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/1fde4f693950d77e8617c08921d50c1aba3f0a56/patches/freecad-0.20.2-cmake-find-xercesc.patch"
+    sha256 "adb30f5d723672d1d54db4a236bce8a85e9bc9d0667ef88a7360e4cae1bb27c9"
+  end
+
+  patch do
+    on_linux do
+      url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/0e3bdef3b239a1f81e07bf774ae799819f3cea90/patches/freecad%401.0.0_py312-linuxbrew-fix-missing-headers.patch"
+      sha256 "7c7e0376e676096d32bbf05e23ab10556e50ef54effff7777d325bda490dde11"
+    end
+  end
+
+  # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
 
   # TODO: attempt to install without patch
   # patch do
