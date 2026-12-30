@@ -11,11 +11,6 @@ class FreecadAT102Py313Qt6 < Formula
 
   PY_VER = "3.13".freeze
 
-  # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
-  # run `brew cleanup` when editing local patch files on each subsequent `brew install`
-  #---
-
-  # fix bld with qt v6.11
   bottle do
     root_url "https://ghcr.io/v2/freecad/freecad"
     sha256 cellar: :any, arm64_tahoe:   "4abfa0021ab76ca15b83152e7978912279aea820f8cbad59371bc7923b118a64"
@@ -101,6 +96,11 @@ class FreecadAT102Py313Qt6 < Formula
     sha256 "0a227fc9c8e0bf25115f401b9a46c2a68cd28f299d24ab195284eb3f1d7794bd"
   end
 
+  # NOTE: ipatch, ie. local patch `url "file:///#{HOMEBREW_PREFIX}/Library/Taps/freecad/homebrew-freecad/patches/`
+  # run `brew cleanup` when editing local patch files on each subsequent `brew install`
+  #---
+
+  # fix bld with qt v6.11
   patch do
     url "https://github.com/FreeCAD/FreeCAD/commit/3afc58c6be7a6441e91bf474755edf78880beb1f.patch?full_index=1"
     sha256 "0dc578332bb051d259d77773362f3d6e0daf7be9c764cc3e6d6adf29f4658a93"
