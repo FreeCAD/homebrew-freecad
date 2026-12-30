@@ -38,10 +38,11 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "expat"
   depends_on "fmt"
   depends_on "freecad/freecad/calculix@2.23"
-  depends_on "freecad/freecad/coin3d@4.0.7_py313_qt6"
+  depends_on "freecad/freecad/coin3d@4.0.8_py313_qt6"
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601"
+  depends_on "freecad/freecad/opencascade@8.0.2"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
@@ -53,7 +54,6 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "libomp"
   depends_on "nlohmann-json"
   depends_on "numpy"
-  depends_on "opencascade"
   depends_on "orocos-kdl"
   depends_on "pcl"
   depends_on "pybind11"
@@ -77,6 +77,7 @@ class FreecadAT102Py313Qt6 < Formula
   on_linux do
     depends_on "lld" => :build
     depends_on "fontconfig"
+    depends_on "libglvnd"
     depends_on "libx11"
     depends_on "llvm"
     depends_on "mesa"
@@ -220,7 +221,7 @@ class FreecadAT102Py313Qt6 < Formula
     cmake_prefix_paths << Formula["med-file@5.0.0_py313"].prefix
     cmake_prefix_paths << Formula["netgen@6.2.2601"].prefix
     cmake_prefix_paths << Formula["nlohmann-json"].prefix
-    cmake_prefix_paths << Formula["opencascade"].prefix
+    cmake_prefix_paths << Formula["opencascade@8.0.2"].prefix
     cmake_prefix_paths << Formula["orocos-kdl"].prefix
     cmake_prefix_paths << Formula["pcl"].prefix
     cmake_prefix_paths << Formula["pkg-config"].prefix
@@ -243,6 +244,7 @@ class FreecadAT102Py313Qt6 < Formula
 
     if OS.linux?
       cmake_prefix_paths << Formula["fontconfig"].prefix
+      cmake_prefix_paths << Formula["libglvnd"].prefix
       cmake_prefix_paths << Formula["libx11"].prefix
       cmake_prefix_paths << Formula["libxcb"].prefix
       cmake_prefix_paths << Formula["llvm"].prefix
@@ -373,15 +375,20 @@ class FreecadAT102Py313Qt6 < Formula
     # --trace
     # -L
 
+    ENV.remove "PATH", formula_opt_prefix("coin3d")/"bin"
     ENV.remove "PATH", formula_opt_prefix("pyside@2")/"bin"
     # ENV.remove "PATH", Formula["pyqt"].opt_prefix/"bin"
 
+    ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("coin3d")/"lib/pkgconfig"
     ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("pyside@2")/"lib/pkgconfig"
     ENV.remove "PKG_CONFIG_PATH", formula_opt_prefix("qt@5")/"lib/pkgconfig"
     # ENV.remove "PKG_CONFIG_PATH", Formula["qt"].opt_prefix/"lib/pkgconfig"
 
+    ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("coin3d")/"Frameworks"
     ENV.remove "CMAKE_FRAMEWORK_PATH", formula_opt_prefix("qt@5")/"Frameworks"
 
+    ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("coin3d")/"include"
+    ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("coin3d")/"lib"
     ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("qt@5")/"include"
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
 
