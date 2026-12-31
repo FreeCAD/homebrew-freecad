@@ -32,9 +32,9 @@ class OpencascadeAT793 < Formula
   uses_from_macos "tcl-tk" # FIXME: TCL 9 causes segfaults in `f3d`
 
   on_linux do
-    depends_on "libx11"
     depends_on "libglvnd"
-    depends_on "mesa" # For OpenGL
+    depends_on "libx11" # For OpenGL
+    depends_on "mesa"
   end
 
   deny_network_access!
@@ -105,8 +105,8 @@ class OpencascadeAT793 < Formula
 
     bin.env_script_all_files(libexec, CASROOT: prefix)
 
-    # Some apps expect resources in legacy ${CASROOT}/src directory
-    prefix.install_symlink pkgshare/"resources" => "src"
+    # NOTE: don't use pkgshare, OCCT always installs to share/opencascade
+    prefix.install_symlink share/"opencascade/resources" => "src"
   end
 
   test do
@@ -137,7 +137,8 @@ class OpencascadeAT793 < Formula
       }
     CPP
 
-    system "cmake", "-S", ".", "-B", "build"
+    # keg_only: make sure we don't pick up a linked `opencascade`
+    system "cmake", "-S", ".", "-B", "build", "-DOpenCASCADE_DIR=#{lib}/cmake/opencascade"
     system "cmake", "--build", "build"
     ENV.append_path "LD_LIBRARY_PATH", lib if OS.linux?
     assert_equal "OCCT Version: #{version}", shell_output("./build/test").chomp
