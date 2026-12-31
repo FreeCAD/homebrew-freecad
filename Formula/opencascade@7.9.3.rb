@@ -20,6 +20,15 @@ class OpencascadeAT793 < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/freecad/freecad"
+    manifest_sha256 "44c266839810bfb10f1bced7192cfed42ca40a1c866ba70884c131bb8c261572"
+    sha256 cellar: :any, arm64_tahoe:   "9ea179cfc859cf0797dcf9a2bca18fd9fae4b83ad4f5fec0c587e782156fbf94"
+    sha256 cellar: :any, arm64_sequoia: "2bda042f9644b333f9599da19d4d26533b38a2e3fbdd6212bee53bb1d1376a75"
+    sha256 cellar: :any, arm64_linux:   "42dbf15545ad4e13dfe173c3ba2ebc6bda08e1880953e66910ff70debd25b20d"
+    sha256 cellar: :any, x86_64_linux:  "7ab538f899f78b212ed88420cbfaf80dd9643d74df2b60648a4f2dcfc65667af"
+  end
+
   keg_only :versioned_formula
 
   depends_on "cmake" => [:build, :test]
