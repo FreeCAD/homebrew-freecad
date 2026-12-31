@@ -33,6 +33,7 @@ class OpencascadeAT793 < Formula
 
   on_linux do
     depends_on "libx11"
+    depends_on "libglvnd"
     depends_on "mesa" # For OpenGL
   end
 
