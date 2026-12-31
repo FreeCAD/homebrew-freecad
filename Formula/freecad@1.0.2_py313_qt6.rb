@@ -43,7 +43,7 @@ class FreecadAT102Py313Qt6 < Formula
   depends_on "freecad/freecad/fc_bundle_py313_qt6"
   depends_on "freecad/freecad/med-file@5.0.0_py313"
   depends_on "freecad/freecad/netgen@6.2.2601"
-  depends_on "freecad/freecad/opencascade@8.0.2"
+  depends_on "freecad/freecad/opencascade@7.9.3"
   depends_on "freecad/freecad/pyside6_py313"
   depends_on "freecad/freecad/vtk@9.5.2_py313"
   depends_on "freeimage"
@@ -152,14 +152,6 @@ class FreecadAT102Py313Qt6 < Formula
     end
   end
 
-  # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
-
-  # TODO: attempt to install without patch
-  # patch do
-  #   url "https://raw.githubusercontent.com/FreeCAD/homebrew-freecad/a979a1011bb1d911c2c26db9b663b04862b8b950/patches/freecad%401.0.0_rc2_py312-fix-pyside-path-issue.patch"
-  #   sha256 "c312676f490a9850691cc47ced760849bd440d20f0fdbefcac42b613f5873a2f"
-  # end
-
   def install
     hbp = HOMEBREW_PREFIX
 
@@ -227,7 +219,7 @@ class FreecadAT102Py313Qt6 < Formula
     cmake_prefix_paths << Formula["med-file@5.0.0_py313"].prefix
     cmake_prefix_paths << Formula["netgen@6.2.2601"].prefix
     cmake_prefix_paths << Formula["nlohmann-json"].prefix
-    cmake_prefix_paths << Formula["opencascade@8.0.2"].prefix
+    cmake_prefix_paths << Formula["opencascade@7.9.3"].prefix
     cmake_prefix_paths << Formula["orocos-kdl"].prefix
     cmake_prefix_paths << Formula["pcl"].prefix
     cmake_prefix_paths << Formula["pkg-config"].prefix
@@ -430,6 +422,7 @@ class FreecadAT102Py313Qt6 < Formula
     puts "Buildpath is: #{buildpath}"
     puts "----------------------------------------------------"
 
+    # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
     # NOTE: resources have to be in the correct buildpath
     resource("googletest").stage(buildpath/"tests/lib")
     resource("msgsl").stage(buildpath/"src/3rdParty/GSL")
