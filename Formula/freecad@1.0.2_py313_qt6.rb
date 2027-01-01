@@ -352,6 +352,9 @@ class FreecadAT102Py313Qt6 < Formula
 
     ninja_bin = formula_opt_bin("ninja")/"ninja"
 
+    # NOTE: building with PCL enabled, recent versions of pcl have updated to "imported targets"
+    ENV.append "CXXFLAGS", "-isystem #{Formula["flann"].include}"
+
     args = %W[
       -DHOMEBREW_PREFIX=#{hbp}
       -DCMAKE_PREFIX_PATH=#{cmake_prefix_path_string}
