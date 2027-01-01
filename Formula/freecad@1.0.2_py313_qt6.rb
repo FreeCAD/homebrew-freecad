@@ -406,22 +406,6 @@ class FreecadAT102Py313Qt6 < Formula
     ENV.remove "HOMEBREW_INCLUDE_PATHS", formula_opt_prefix("qt@5")/"include"
     ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_prefix("qt@5")/"lib"
 
-    # NOTE: ipatch, do not make build dir a sub dir of the src dir
-    puts "current working directory: #{Dir.pwd}"
-    src_dir = Dir.pwd.to_s
-    parent_dir = File.expand_path("..", src_dir)
-    # make the build dir a peer of the src dir
-    build_dir = "#{parent_dir}/build"
-    # Create the build directory if it doesn't exist
-    mkdir_p(build_dir)
-    # Change the working directory to the build directory
-    # false positive: `warning: conflicting chdir during another chdir block`
-    Dir.chdir(build_dir)
-    puts "----------------------------------------------------"
-    puts Dir.pwd
-    puts "Buildpath is: #{buildpath}"
-    puts "----------------------------------------------------"
-
     # NOTE: ipatch, building rc2 >= tags of freecad require resource blocks due to the use of git submodules
     # NOTE: resources have to be in the correct buildpath
     resource("googletest").stage(buildpath/"tests/lib")
@@ -441,9 +425,28 @@ class FreecadAT102Py313Qt6 < Formula
       s.gsub! "${PACKAGE_WCURL}", "https://github.com/FreeCAD/FreeCAD"
     end
 
-    system "cmake", *args, src_dir.to_s
-    system "cmake", "--build", build_dir.to_s
-    system "cmake", "--install", build_dir.to_s
+    # NOTE: recent pyside v6.{11,12}.x versions changed headers around
+    # PySide6 moved PySide::PyObjectWrapper out of signalmanager.h into pyobjectwrapper.h
+    inreplace "src/Gui/PythonWrapper.cpp",
+      "# include <signalmanager.h>",
+      "# include <signalmanager.h>\n# if __has_include(<pyobjectwrapper.h>)\n#  include <pyobjectwrapper.h>\n# endif"
+
+    # NOTE: avoid in source builds
+    puts "current working directory: #{Dir.pwd}"
+    build_dir = buildpath/"build"
+    # Create the build directory if it doesn't exist
+    mkdir_p(build_dir)
+    # Change the working directory to the build directory
+    cd build_dir do
+      puts "----------------------------------------------------"
+      puts Dir.pwd
+      puts "Buildpath is: #{buildpath}"
+      puts "----------------------------------------------------"
+
+      system "cmake", *args, buildpath.to_s
+      system "cmake", "--build", "."
+      system "cmake", "--install", "."
+    end
   end
 
   post_install_steps do
