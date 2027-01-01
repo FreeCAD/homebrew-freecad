@@ -439,6 +439,10 @@ class FreecadAT102Py313Qt6 < Formula
       '#include "FileCardDelegate.h"',
       "#include <QFileInfo>\n#include \"FileCardDelegate.h\""
 
+    inreplace "src/Mod/TechDraw/Gui/SymbolChooser.cpp",
+          '#include "SymbolChooser.h"',
+          "#include <QDir>\n#include <QFileInfo>\n#include \"SymbolChooser.h\""
+
     # NOTE: avoid in source builds
     puts "current working directory: #{Dir.pwd}"
     build_dir = buildpath/"build"
