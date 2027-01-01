@@ -434,6 +434,11 @@ class FreecadAT102Py313Qt6 < Formula
       "# include <signalmanager.h>",
       "# include <signalmanager.h>\n# if __has_include(<pyobjectwrapper.h>)\n#  include <pyobjectwrapper.h>\n# endif"
 
+    # Newer Qt 6 headers only forward-declare QFileInfo here, so include it explicitly
+    inreplace "src/Mod/Start/Gui/FileCardDelegate.cpp",
+      '#include "FileCardDelegate.h"',
+      "#include <QFileInfo>\n#include \"FileCardDelegate.h\""
+
     # NOTE: avoid in source builds
     puts "current working directory: #{Dir.pwd}"
     build_dir = buildpath/"build"
